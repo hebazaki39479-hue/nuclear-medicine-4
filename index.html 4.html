@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Principles of Nuclear Medicine</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a1628;--teal:#0e7490;--teal-light:#22d3ee;--red:#ef4444;--green:#10b981;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);min-height:100vh;overflow-x:hidden;padding-bottom:80px;}
+.bg-orbs{position:fixed;inset:0;pointer-events:none;z-index:0;}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.18;animation:drift 12s ease-in-out infinite alternate;}
+.orb1{width:500px;height:500px;background:#0e7490;top:-100px;left:-100px;}
+.orb2{width:400px;height:400px;background:#0f766e;top:40%;right:-80px;animation-delay:3s;}
+.orb3{width:300px;height:300px;background:#1d4ed8;bottom:10%;left:20%;animation-delay:6s;}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(30px,40px) scale(1.08)}}
+.sticky{position:fixed;top:0;left:0;right:0;z-index:999;background:rgba(10,22,40,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(14,116,144,.3);padding:10px 20px;}
+.sticky-inner{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.pill{padding:5px 14px;border-radius:20px;font-size:.8em;font-weight:600;white-space:nowrap;}
+.pill-q{background:rgba(255,255,255,.1);color:#e2e8f0;border:1px solid rgba(255,255,255,.2);}
+.pill-c{background:rgba(16,185,129,.2);color:#6ee7b7;border:1px solid #10b981;}
+.pill-w{background:rgba(239,68,68,.2);color:#fca5a5;border:1px solid #ef4444;}
+.pill-p{background:rgba(245,158,11,.2);color:#fcd34d;border:1px solid #f59e0b;}
+.pill-t{background:rgba(34,211,238,.12);color:#67e8f9;border:1px solid rgba(34,211,238,.4);font-variant-numeric:tabular-nums;}
+.hbtns{margin-inline-start:auto;display:flex;gap:6px;}
+.hbtn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#e2e8f0;border-radius:20px;padding:5px 14px;font-size:.8em;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap;}
+.hbtn:hover{background:rgba(255,255,255,.18);}
+.prog-wrap{flex-basis:100%;background:rgba(255,255,255,.1);border-radius:8px;height:5px;overflow:hidden;}
+.prog-fill{background:linear-gradient(90deg,var(--teal),var(--teal-light));height:100%;border-radius:8px;transition:width .5s;}
+#startScreen{position:relative;z-index:1;max-width:700px;margin:60px auto 0;padding:20px;}
+.start-card{background:rgba(255,255,255,.05);backdrop-filter:blur(20px);border:1px solid rgba(14,116,144,.4);border-radius:24px;padding:44px 40px;box-shadow:0 40px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.1);}
+.cross-icon{font-size:3.5em;display:block;text-align:center;margin-bottom:14px;animation:pulse-icon 3s ease-in-out infinite;}
+@keyframes pulse-icon{0%,100%{transform:scale(1);filter:drop-shadow(0 0 15px rgba(34,211,238,.4))}50%{transform:scale(1.06);filter:drop-shadow(0 0 30px rgba(34,211,238,.8))}}
+.start-card h1{font-family:'Playfair Display',serif;font-size:2.2em;font-weight:900;color:#fff;text-align:center;margin-bottom:6px;}
+.subtitle{text-align:center;color:var(--teal-light);font-size:.95em;margin-bottom:4px;opacity:.85;}
+.by-line{display:flex;align-items:center;justify-content:center;gap:14px;margin:6px 0 28px;}
+.by-line::before,.by-line::after{content:"";flex:1;max-width:70px;height:1px;background:linear-gradient(90deg,transparent,rgba(34,211,238,.7));}
+.by-line::after{background:linear-gradient(270deg,transparent,rgba(34,211,238,.7));}
+.by-line .by{color:#94a3b8;font-size:.85em;font-weight:500;letter-spacing:.25em;text-transform:uppercase;}
+.by-line .name{font-family:'Playfair Display',serif;font-size:1.9em;font-weight:900;letter-spacing:.03em;background:linear-gradient(135deg,#ffffff 0%,#22d3ee 60%,#0e7490 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 12px rgba(34,211,238,.45));}
+.section-label{color:#94a3b8;font-size:.8em;font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px;}
+.filter-group{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;}
+.filter-btn{padding:7px 16px;border-radius:20px;cursor:pointer;font-size:.85em;font-weight:500;transition:all .2s;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);color:#94a3b8;font-family:'DM Sans',sans-serif;}
+.filter-btn:hover{border-color:var(--teal-light);color:var(--teal-light);background:rgba(34,211,238,.08);}
+.filter-btn.active{background:linear-gradient(135deg,rgba(14,116,144,.5),rgba(34,211,238,.2));border-color:var(--teal-light);color:var(--teal-light);box-shadow:0 0 14px rgba(34,211,238,.2);}
+.toggles{display:flex;flex-direction:column;gap:10px;margin-bottom:24px;}
+.tg{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);cursor:pointer;color:#cbd5e1;font-size:.92em;transition:border-color .2s,background .2s;}
+.tg:hover{border-color:rgba(34,211,238,.5);}
+.tg strong{display:block;color:#fff;font-weight:600;}
+.tg small{color:#94a3b8;font-size:.85em;}
+.tg input{position:absolute;opacity:0;pointer-events:none;}
+.tg .sw{width:46px;height:26px;border-radius:13px;background:rgba(255,255,255,.18);position:relative;flex-shrink:0;transition:background .2s;}
+.tg .sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s;}
+.tg input:checked+.sw{background:linear-gradient(135deg,var(--teal),var(--teal-light));}
+.tg input:checked+.sw::after{transform:translateX(20px);}
+.tg input:focus-visible+.sw{outline:3px solid var(--teal-light);outline-offset:2px;}
+.tg:has(input:checked){border-color:var(--teal-light);background:rgba(34,211,238,.08);}
+.start-info{color:#64748b;font-size:.9em;text-align:center;margin-bottom:22px;}
+.start-info span{color:var(--teal-light);font-weight:700;}
+.resume-box{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 16px;border-radius:14px;background:rgba(245,158,11,.12);border:1px solid #f59e0b;color:#fde68a;font-size:.9em;margin-bottom:22px;}
+.resume-box button{padding:7px 16px;border-radius:20px;border:0;cursor:pointer;font-weight:700;font-family:'DM Sans',sans-serif;}
+.resume-box .go{background:#f59e0b;color:#1c1203;}
+.resume-box .no{background:rgba(255,255,255,.12);color:#fde68a;margin-inline-start:6px;}
+.btn-start{width:100%;padding:16px;border:none;border-radius:14px;background:linear-gradient(135deg,var(--teal),#0891b2);color:#fff;font-size:1.1em;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .25s;box-shadow:0 8px 30px rgba(14,116,144,.5);}
+.btn-start:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(14,116,144,.6);}
+#quizWrapper{display:none;padding-top:95px;position:relative;z-index:1;}
+.sec-hdr{max-width:860px;margin:30px auto 4px;padding:0 18px;display:flex;align-items:center;gap:14px;scroll-margin-top:calc(var(--sh,110px) + 4px);}
+.sec-hdr .line{flex:1;height:1px;background:linear-gradient(90deg,rgba(14,116,144,.5),transparent);}
+.sec-hdr .line.r{background:linear-gradient(270deg,rgba(14,116,144,.5),transparent);}
+.sec-hdr .lbl{color:var(--teal-light);font-size:.78em;font-weight:700;text-transform:uppercase;letter-spacing:.1em;white-space:nowrap;background:rgba(14,116,144,.2);border:1px solid rgba(14,116,144,.4);padding:4px 14px;border-radius:20px;}
+.q-card{max-width:860px;margin:16px auto;padding:26px 30px;background:rgba(255,255,255,.97);border-radius:20px;box-shadow:0 8px 40px rgba(0,0,0,.3);border-left:5px solid rgba(14,116,144,.3);transition:border-color .35s;animation:slideIn .3s ease both;scroll-margin-top:calc(var(--sh,110px) + 8px);}
+@keyframes slideIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.q-card.answered-correct{border-left-color:var(--green);}
+.q-card.answered-wrong{border-left-color:var(--red);}
+.q-header{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap;}
+.q-num{background:linear-gradient(135deg,var(--teal),#0891b2);color:#fff;min-width:36px;height:36px;padding:0 10px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85em;flex-shrink:0;}
+.cat-tag{background:linear-gradient(135deg,#0e7490,#0891b2);color:#fff;padding:3px 12px;border-radius:20px;font-size:.72em;font-weight:600;}
+.type-tag{background:#f1f5f9;color:#475569;padding:3px 12px;border-radius:20px;font-size:.72em;font-weight:600;border:1px solid #cbd5e1;}
+.q-fig{border-left:4px solid var(--teal);background:#ecfeff;color:#155e75;padding:10px 14px;border-radius:0 10px 10px 0;margin-bottom:14px;font-size:.9em;line-height:1.6;}
+.q-fig b{display:block;font-size:.8em;margin-bottom:2px;}
+.q-img{display:block;max-width:100%;max-height:340px;margin:0 auto 14px;border:1px solid #e2e8f0;border-radius:10px;background:#fff;padding:6px;}
+.q-text{font-size:1.05em;font-weight:600;color:#0f172a;line-height:1.6;margin-bottom:16px;}
+.opts{display:flex;flex-direction:column;gap:9px;}
+.opt{padding:12px 18px;border:2px solid #e2e8f0;border-radius:12px;cursor:pointer;font-size:.95em;text-align:left;background:#fff;color:#334155;transition:all .18s;font-family:'DM Sans',sans-serif;display:flex;align-items:center;gap:10px;}
+.opt::before{content:attr(data-letter);width:28px;height:28px;border-radius:50%;background:#f1f5f9;border:2px solid #cbd5e1;display:flex;align-items:center;justify-content:center;font-size:.8em;font-weight:700;color:#64748b;flex-shrink:0;transition:all .18s;}
+.opt:hover:not(:disabled){border-color:var(--teal);background:#f0fdfa;transform:translateX(5px);}
+.opt:hover:not(:disabled)::before{background:var(--teal);border-color:var(--teal);color:#fff;}
+.opt.correct{border-color:var(--green);background:#f0fdf4;color:#065f46;font-weight:600;}
+.opt.correct::before{background:var(--green);border-color:var(--green);color:#fff;}
+.opt.wrong{border-color:var(--red);background:#fef2f2;color:#7f1d1d;}
+.opt.wrong::before{background:var(--red);border-color:var(--red);color:#fff;}
+.opt:disabled{cursor:default;}
+.opt .otxt{flex:1;display:block;}
+.opt.correct .tr-o{color:#047857;}.opt.wrong .tr-o{color:#991b1b;}
+.q-feedback{margin-top:14px;padding:12px 16px;border-radius:12px;font-size:.88em;line-height:1.7;display:none;}
+.q-feedback.correct{background:#f0fdf4;border-left:4px solid var(--green);color:#065f46;}
+.q-feedback.wrong{background:#fef2f2;border-left:4px solid var(--red);color:#7f1d1d;}
+.tr-q,.tr-o{display:none;direction:rtl;text-align:right;}
+.tr-q{background:#fffbeb;border-right:4px solid #f59e0b;color:#78350f;padding:8px 12px;border-radius:10px 0 0 10px;margin:-6px 0 14px;font-size:.92em;line-height:1.7;font-weight:500;}
+.tr-o{color:#64748b;font-size:.88em;font-weight:400;margin-top:1px;}
+body[data-trq="1"] .tr-q{display:block;}
+body[data-tro="1"] .tr-o{display:block;}
+.tabsrow{flex-basis:100%;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;}
+.tabsrow::-webkit-scrollbar{display:none;}
+.stab{padding:4px 12px;border-radius:16px;font-size:.75em;font-weight:600;white-space:nowrap;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:#94a3b8;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.stab.active{background:rgba(34,211,238,.18);border-color:var(--teal-light);color:var(--teal-light);}
+.stab.warn{border-color:rgba(245,158,11,.5);color:#fcd34d;}
+.submit-wrap{max-width:860px;margin:26px auto;text-align:center;padding:0 20px;}
+.btn-submit{padding:16px 70px;border:none;border-radius:14px;background:linear-gradient(135deg,var(--teal),#0891b2);color:#fff;font-size:1.1em;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .2s;box-shadow:0 8px 30px rgba(14,116,144,.5);}
+.btn-submit:hover{transform:translateY(-3px);}
+.btn-submit.locked{opacity:.55;}
+.submit-hint{color:#94a3b8;font-size:.85em;margin-top:10px;}
+.un-panel{max-width:860px;margin:26px auto 0;padding:18px 20px;border-radius:18px;background:rgba(245,158,11,.1);border:1px solid #f59e0b;color:#fde68a;text-align:right;}
+.un-panel.flash{animation:flash .6s 2;}
+@keyframes flash{50%{background:rgba(245,158,11,.38);}}
+.un-title{font-weight:600;margin-bottom:6px;}
+.un-grp{font-size:.8em;color:#fbbf24;font-weight:700;margin:12px 0 6px;}
+.un-chips{display:flex;flex-wrap:wrap;gap:8px;}
+.un-chip{padding:5px 12px;border-radius:14px;border:1px solid #f59e0b;background:rgba(245,158,11,.15);color:#fde68a;font-size:.85em;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.un-chip:hover{background:#f59e0b;color:#1c1203;}
+#mapOv{position:fixed;inset:0;background:rgba(5,10,25,.75);z-index:1200;display:none;align-items:flex-end;justify-content:center;}
+#mapSheet{background:#0f1f3a;border:1px solid rgba(14,116,144,.5);border-radius:20px 20px 0 0;width:100%;max-width:860px;max-height:80vh;overflow:auto;padding:20px;color:#e2e8f0;}
+.mhead{display:flex;justify-content:space-between;align-items:center;font-size:1.05em;}
+.mleg{display:flex;gap:14px;font-size:.8em;color:#94a3b8;margin:8px 0;}
+.mgrp{color:var(--teal-light);font-size:.8em;font-weight:700;margin:14px 0 8px;}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px;}
+.mcell{height:42px;border-radius:10px;border:1.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#cbd5e1;font-weight:700;cursor:pointer;font-family:inherit;}
+.mcell.ok{background:rgba(16,185,129,.25);border-color:#10b981;color:#6ee7b7;}
+.mcell.no{background:rgba(239,68,68,.25);border-color:#ef4444;color:#fca5a5;}
+#resultsBox{max-width:860px;margin:24px auto;padding:40px;background:rgba(255,255,255,.97);border-radius:24px;text-align:center;display:none;box-shadow:0 30px 80px rgba(0,0,0,.4);}
+#resultsBox h2{font-family:'Playfair Display',serif;color:var(--navy);font-size:2em;margin-bottom:8px;}
+.score-ring{width:160px;height:160px;margin:20px auto;position:relative;}
+.score-ring svg{transform:rotate(-90deg);}
+.ring-bg{fill:none;stroke:#e2e8f0;stroke-width:12;}
+.ring-fg{fill:none;stroke:url(#rg);stroke-width:12;stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.4,0,.2,1);}
+.score-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.score-center .big{font-size:2.4em;font-weight:900;color:var(--navy);font-family:'Playfair Display',serif;}
+.score-center .small{font-size:.8em;color:#64748b;}
+.result-msg{font-size:1.05em;color:#475569;margin:10px 0 24px;}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px;}
+.stat-card{border-radius:16px;padding:16px 6px;}
+.stat-card.c{background:#f0fdf4;border:2px solid #10b981;}
+.stat-card.w{background:#fef2f2;border:2px solid #ef4444;}
+.stat-card.p{background:#fffbeb;border:2px solid #f59e0b;}
+.stat-card.t{background:#ecfeff;border:2px solid #22d3ee;}
+.stat-card .num{font-size:1.8em;font-weight:900;font-family:'Playfair Display',serif;}
+.stat-card.c .num{color:#10b981;}.stat-card.w .num{color:#ef4444;}.stat-card.p .num{color:#f59e0b;}.stat-card.t .num{color:#0891b2;}
+.stat-card .lbl{font-size:.8em;color:#64748b;margin-top:4px;}
+.btn-re,.btn-home,.btn-wrong{width:100%;padding:14px;border:none;border-radius:14px;font-size:1.05em;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;margin-bottom:10px;transition:all .2s;}
+.btn-re{background:linear-gradient(135deg,var(--teal),#0891b2);color:#fff;}
+.btn-wrong{background:linear-gradient(135deg,#dc2626,#ef4444);color:#fff;}
+.btn-home{background:#f1f5f9;color:#475569;}
+.btn-re:hover,.btn-wrong:hover{transform:translateY(-2px);}.btn-home:hover{background:#e2e8f0;}
+.review-section{text-align:left;margin-top:24px;}
+.review-section h3{color:var(--navy);font-size:1.1em;margin-bottom:14px;font-family:'Playfair Display',serif;}
+.rev-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+.rf{padding:6px 14px;border-radius:16px;border:1px solid #cbd5e1;background:#fff;color:#475569;font-weight:600;font-size:.85em;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.rf.active{background:var(--navy);border-color:var(--navy);color:#fff;}
+.rev-item{padding:14px 16px;border-radius:12px;margin-bottom:10px;font-size:.88em;line-height:1.6;}
+.rev-item.wrong{background:#fef2f2;border-left:4px solid var(--red);}
+.rev-item.right{background:#f0fdf4;border-left:4px solid var(--green);}
+.rev-item .rt{font-weight:700;margin-bottom:5px;color:#1e293b;}
+.rev-item .exp{color:#64748b;font-size:.9em;margin-top:5px;}
+.rev-item .yours{color:#b91c1c;font-weight:600;}
+.rev-item .right-ans{color:#047857;font-weight:600;}
+.rev-empty{color:#64748b;text-align:center;padding:14px;}
+button:focus-visible{outline:3px solid var(--teal-light);outline-offset:2px;}
+@media(max-width:600px){.start-card{padding:28px 20px}.start-card h1{font-size:1.7em}.q-card{padding:18px 14px;margin:12px 10px}#resultsBox{padding:24px 16px}.stats-grid{grid-template-columns:repeat(2,1fr)}.sticky{padding:8px 12px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-trq="0" data-tro="0">
+<div class="bg-orbs"><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div></div>
+
+<div class="sticky" id="stickyBar" style="display:none">
+  <div class="sticky-inner">
+    <div class="pill pill-q" id="sNum">0/0</div>
+    <div class="pill pill-c" id="sC">✅ 0</div>
+    <div class="pill pill-w" id="sW">❌ 0</div>
+    <div class="pill pill-p" id="sP">📊 0%</div>
+    <div class="pill pill-t" id="sT">⏱ 0:00</div>
+    <div class="hbtns"><button class="hbtn" id="trBtn" onclick="cycleTr()" aria-label="الترجمة">🌐</button><button class="hbtn" onclick="openMap()" aria-label="خريطة الأسئلة">🗺</button><button class="hbtn" onclick="goHome(true)" aria-label="الرئيسية">🏠</button></div>
+    <div class="tabsrow" id="tabsRow"></div>
+    <div class="prog-wrap"><div class="prog-fill" id="sFill" style="width:0%"></div></div>
+  </div>
+</div>
+
+<div id="startScreen">
+  <div class="start-card">
+    <span class="cross-icon">☢️</span>
+    <h1>Principles of Nuclear Medicine</h1>
+    <p class="subtitle">Fundamental Concepts · Radioactive Decay · Radionuclide Production · Radiopharmaceuticals</p>
+    <p class="by-line"><span class="by">By</span><span class="name">Heba Zaki</span></p>
+    <div id="resumeBox"></div>
+    <p class="section-label">اختر القسم</p>
+    <div class="filter-group" id="catGroup"></div>
+    <p class="section-label">خيارات الاختبار</p>
+    <div class="toggles">
+      <label class="tg"><span><strong>🔀 لخبطة ترتيب الأسئلة</strong><small>Shuffle questions (داخل كل قسم)</small></span><input type="checkbox" id="shQ"><span class="sw"></span></label>
+      <label class="tg"><span><strong>🔁 لخبطة الاختيارات</strong><small>Shuffle answer choices</small></span><input type="checkbox" id="shO"><span class="sw"></span></label>
+      <label class="tg"><span><strong>🌐 ترجمة السؤال للعربي</strong><small>Translate the question</small></span><input type="checkbox" id="trQ"><span class="sw"></span></label>
+      <label class="tg"><span><strong>🔤 ترجمة الاختيارات للعربي</strong><small>Translate the answer choices</small></span><input type="checkbox" id="trO"><span class="sw"></span></label>
+    </div>
+    <p class="start-info">عدد الأسئلة: <span id="qCount">0</span></p>
+    <button class="btn-start" onclick="startQuiz()">ابدأ الاختبار ▶</button>
+  </div>
+</div>
+
+<div id="mapOv"><div id="mapSheet"></div></div>
+
+<div id="quizWrapper">
+  <div id="cardsContainer"></div>
+  <div class="submit-wrap">
+    <div class="un-panel" id="unPanel" style="display:none"></div>
+    <button class="btn-submit" id="submitBtn" onclick="showResults()" style="margin-top:22px">عرض النتيجة 🏁</button>
+    <p class="submit-hint" id="subHint"></p>
+  </div>
+  <div id="resultsBox"></div>
+</div>
+
+<script>
+const ALL=[
+{"cat": "mcq", "n": 1, "q": "Nuclear medicine involves the administration of which of the following?", "opts": ["Trace amounts of radiolabeled compounds", "Large amounts of iodinated contrast media", "External beams of x rays only", "Strong magnetic fields with radio waves"], "c": 0, "exp": "الـ Nuclear medicine تعتمد على إعطاء كميات ضئيلة من مركبات radiolabeled."},
+{"cat": "mcq", "n": 2, "q": "A radiolabeled compound is called a radiopharmaceutical, or more commonly a:", "opts": ["Contrast agent", "Tracer (radiotracer)", "Collimator", "Scintillator"], "c": 1, "exp": "المركب المشع يسمى radiopharmaceutical أو Tracer."},
+{"cat": "mcq", "n": 3, "q": "The radionuclides used for imaging by injection are mainly:", "opts": ["Gamma-ray or positron emitters", "Neutron emitters", "Alpha emitters only", "Stable isotopes"], "c": 0, "exp": "التصوير بالحقن يحتاج مشعات تعطي gamma rays أو positrons يمكن رصدها خارج الجسم."},
+{"cat": "mcq", "n": 4, "q": "The image in nuclear medicine is formed by:", "opts": ["Reflecting ultrasound waves from organs", "Transmitting x rays through the patient", "Measuring proton relaxation in a magnetic field", "An external position-sensitive gamma camera detecting emitted photons"], "c": 3, "exp": "الصورة تتكون برصد gamma camera خارجية للفوتونات المنبعثة."},
+{"cat": "mcq", "n": 5, "q": "The two broad classes of nuclear medicine imaging are:", "opts": ["Static imaging and ultrasound imaging", "Single photon imaging and positron imaging", "Alpha imaging and beta imaging", "CT imaging and MR imaging"], "c": 1, "exp": "النوعان هما Single photon imaging و Positron imaging."},
+{"cat": "mcq", "n": 6, "q": "SPECT belongs to which class?", "opts": ["Magnetic resonance imaging", "Transmission radiography", "Single photon imaging", "Positron imaging"], "c": 2, "exp": "الـ SPECT ينتمي إلى Single photon imaging."},
+{"cat": "mcq", "n": 7, "q": "A planar image is obtained by:", "opts": ["Collecting data from many angles and reconstructing slices", "Imaging the radionuclide distribution from one particular angle", "Detecting annihilation photons in coincidence", "Rotating an x-ray tube around the patient"], "c": 1, "exp": "الـ Planar image تصور توزيع المادة المشعة من زاوية واحدة."},
+{"cat": "mcq", "n": 8, "q": "Compared with planar imaging, SPECT mainly provides:", "opts": ["Depth information", "Anatomy without any radioactivity", "Higher injected mass", "Positron detection without detectors"], "c": 0, "exp": "الـ SPECT يضيف معلومات العمق مقارنة بالـ Planar."},
+{"cat": "mcq", "n": 9, "q": "Bone scans can be done as planar images because:", "opts": ["Bone does not attenuate any photons", "Bone tracers emit no gamma rays", "Planar images give full three-dimensional data", "There is little tracer uptake in tissues above and below the bones"], "c": 3, "exp": "لأن أخذ الـ tracer في الأنسجة فوق وتحت العظام قليل."},
+{"cat": "mcq", "n": 10, "q": "The main power of nuclear medicine is its ability to:", "opts": ["Give very sensitive measures of biologic processes", "Give the best anatomic resolution of all modalities", "Avoid the use of any radiation", "Replace all laboratory tests"], "c": 0, "exp": "قوة الـ Nuclear medicine في القياس الحساس جدًا للعمليات البيولوجية."},
+{"cat": "mcq", "n": 11, "q": "CT and MRI are mainly excellent for:", "opts": ["Radionuclide therapy", "Anatomic images", "Detecting annihilation photons", "Measuring glucose metabolism with tracers"], "c": 1, "exp": "الـ CT و MRI ممتازان أساسًا للصور التشريحية Anatomic images."},
+{"cat": "mcq", "n": 12, "q": "Which pair are examples of processes measured by nuclear medicine?", "opts": ["Tissue perfusion and glucose metabolism", "Skin color and body height", "Blood group and hemoglobin type", "Bone length and organ volume only"], "c": 0, "exp": "من العمليات المقاسة Tissue perfusion و Glucose metabolism."},
+{"cat": "mcq", "n": 13, "q": "Until the early 1960s, nuclear medicine primarily used:", "opts": ["99mTc for bone scans", "18F for cancer staging", "82Rb for cardiac imaging", "131I for thyroid disorders"], "c": 3, "exp": "حتى أوائل الستينيات كان الاستخدام الأساسي 131I لأمراض الغدة الدرقية."},
+{"cat": "mcq", "n": 14, "q": "The use of 99mTc for imaging in 1964, a major turning point, is credited to:", "opts": ["David Townsend", "Paul Harper and colleagues", "Hal Anger", "Kuhl and colleagues"], "c": 1, "exp": "استخدام 99mTc في 1964 يُنسب إلى Paul Harper وزملائه."},
+{"cat": "mcq", "n": 15, "q": "SPECT was developed during the 1970s by:", "opts": ["Ron Nutt", "Kuhl and colleagues", "Paul Harper", "Phelps and colleagues"], "c": 1, "exp": "الـ SPECT طوّره Kuhl وزملاؤه في السبعينيات."},
+{"cat": "mcq", "n": 16, "q": "PET was developed during the 1970s by:", "opts": ["Phelps and colleagues", "Hal Anger", "Kuhl and colleagues", "Paul Harper"], "c": 0, "exp": "الـ PET طوّره Phelps وزملاؤه في السبعينيات."},
+{"cat": "mcq", "n": 17, "q": "Which mathematical development revolutionized medical imaging?", "opts": ["Reconstruction of tomographic images from angular views", "Calculation of binding energy", "The inverse square law", "Calculation of the decay constant"], "c": 0, "exp": "إعادة بناء الصور المقطعية من زوايا متعددة أحدثت ثورة في التصوير."},
+{"cat": "mcq", "n": 18, "q": "Today the most widely used radionuclide in nuclear medicine is:", "opts": ["32P", "99mTc", "131I", "201Tl"], "c": 1, "exp": "الـ 99mTc هو أكثر المشعات استخدامًا اليوم."},
+{"cat": "mcq", "n": 19, "q": "Hybrid PET/CT and SPECT/CT systems allow:", "opts": ["Elimination of the need for detectors", "Production of radionuclides", "Correlation of function with structure", "Imaging without any radiation dose"], "c": 2, "exp": "الأنظمة الهجينة تربط الوظيفة Function بالتركيب Structure."},
+{"cat": "mcq", "n": 20, "q": "99mTc-MDP is used mainly to study:", "opts": ["Cerebral blood flow", "Bone metabolism", "Lung ventilation", "Thyroid function"], "c": 1, "exp": "الـ 99mTc-MDP يدرس Bone metabolism."},
+{"cat": "mcq", "n": 21, "q": "99mTc-sestamibi and 99mTc-tetrofosmin are used to assess:", "opts": ["Myocardial perfusion", "Infection sites", "Bone metabolism", "Renal function"], "c": 0, "exp": "الـ sestamibi و tetrofosmin يقيّمان Myocardial perfusion."},
+{"cat": "mcq", "n": 22, "q": "99mTc-MAG3 is used for:", "opts": ["Renal function", "Cerebral blood flow", "Lung perfusion", "Thyroid cancer"], "c": 0, "exp": "الـ 99mTc-MAG3 يستخدم لتقييم وظيفة الكلى."},
+{"cat": "mcq", "n": 23, "q": "99mTc-HMPAO and 99mTc-ECD measure:", "opts": ["Hepatic function", "Myocardial glucose use", "Bone turnover", "Cerebral blood flow"], "c": 3, "exp": "الـ HMPAO و ECD يقيسان Cerebral blood flow."},
+{"cat": "mcq", "n": 24, "q": "67Ga-citrate is used mainly for:", "opts": ["Renal imaging", "Tumor localization", "Lung ventilation", "Thyroid function"], "c": 1, "exp": "الـ 67Ga-citrate يستخدم لتحديد مكان الأورام."},
+{"cat": "mcq", "n": 25, "q": "Pulmonary embolism is investigated using:", "opts": ["82Rb and 32P", "123I and 67Ga", "99mTc-MAA and 133Xe gas", "99mTc-MDP and 201Tl"], "c": 2, "exp": "الـ Pulmonary embolism يُفحص بـ 99mTc-MAA وغاز 133Xe."},
+{"cat": "mcq", "n": 26, "q": "111In-labeled white blood cells are used to detect:", "opts": ["Sites of infection", "Cerebral blood flow", "Thyroid nodules", "Renal obstruction"], "c": 0, "exp": "خلايا الدم البيضاء الموسومة بـ 111In تكشف أماكن العدوى."},
+{"cat": "mcq", "n": 27, "q": "82Rb-chloride is used in:", "opts": ["Thyroid therapy", "PET myocardial perfusion", "SPECT brain perfusion", "Planar bone imaging"], "c": 1, "exp": "الـ 82Rb-chloride يستخدم في PET لتروية عضلة القلب."},
+{"cat": "mcq", "n": 28, "q": "The term radiation refers to:", "opts": ["Matter at rest", "Stored chemical energy", "Energy in transit", "Electric charge only"], "c": 2, "exp": "الـ Radiation هو طاقة في حالة انتقال."},
+{"cat": "mcq", "n": 29, "q": "Particulate radiation carries energy as:", "opts": ["Oscillating electric and magnetic fields only", "Sound waves", "Chemical bonds", "Kinetic energy of mass in motion"], "c": 3, "exp": "الإشعاع الجسيمي يحمل الطاقة كطاقة حركية لكتلة متحركة."},
+{"cat": "mcq", "n": 30, "q": "Electromagnetic radiation travels in space at:", "opts": ["Half the speed of electrons", "The speed of sound", "A speed depending on its mass", "The speed of light"], "c": 3, "exp": "الإشعاع الكهرومغناطيسي ينتقل بسرعة الضوء."},
+{"cat": "mcq", "n": 31, "q": "Which statement about photons is correct?", "opts": ["They have no mass and no electrical charge", "They have the mass of a proton", "They have a negative charge", "They move slower than light in vacuum"], "c": 0, "exp": "الفوتونات ليس لها كتلة ولا شحنة."},
+{"cat": "mcq", "n": 32, "q": "The relation between photon energy E (keV) and wavelength (nm) is:", "opts": ["E = 511 x wavelength", "E = 1.24 x wavelength", "E = 1.24 / wavelength", "E = 0.693 / wavelength"], "c": 2, "exp": "العلاقة هي E = 1.24 / wavelength حيث E بالـ keV والطول بالـ nm."},
+{"cat": "mcq", "n": 33, "q": "The energy of a characteristic x ray equals:", "opts": ["The kinetic energy of a neutron", "The total mass of the nucleus", "The difference in binding energies between the two shells", "The sum of all electron binding energies"], "c": 2, "exp": "طاقة الـ characteristic x ray تساوي فرق طاقة الربط بين المدارين."},
+{"cat": "mcq", "n": 34, "q": "In the Auger effect, the released energy is:", "opts": ["Emitted as a positron", "Converted into an alpha particle", "Absorbed by a neutron which is emitted", "Transferred to another orbital electron which is emitted"], "c": 3, "exp": "في Auger effect تنتقل الطاقة لإلكترون مداري آخر فينبعث."},
+{"cat": "mcq", "n": 35, "q": "The shell model describes nucleons as:", "opts": ["Moving in orbits with a limited number of allowed motions", "Moving with unlimited random motions", "Orbiting outside the atom", "Fixed and motionless"], "c": 0, "exp": "الـ shell model يصف النيوكليونات بمدارات ذات حركات مسموحة محدودة."},
+{"cat": "mcq", "n": 36, "q": "The most stable arrangement of nucleons is the:", "opts": ["Excited state", "Ground state", "Isomeric state", "Metastable state"], "c": 1, "exp": "أكثر ترتيب استقرارًا هو Ground state."},
+{"cat": "mcq", "n": 37, "q": "Excited states are characterized by:", "opts": ["A very transient existence", "A very long lifetime", "Permanent stability", "Absence of nucleons"], "c": 0, "exp": "الـ Excited states وجودها عابر جدًا."},
+{"cat": "mcq", "n": 38, "q": "Metastable states are also called:", "opts": ["Isotopic states", "Isomeric states", "Ground states", "Stable states"], "c": 1, "exp": "الـ Metastable states تسمى أيضًا Isomeric states."},
+{"cat": "mcq", "n": 39, "q": "In nuclear notation, the letter \"m\" in Tc-99m means:", "opts": ["Metastable", "Medical", "Mass-less", "Molecular"], "c": 0, "exp": "حرف m يعني Metastable."},
+{"cat": "mcq", "n": 40, "q": "In nuclear notation, an excited state is identified by:", "opts": ["A minus sign", "The letter e", "The letter m", "An asterisk (*)"], "c": 3, "exp": "الحالة المثارة تُميز بعلامة النجمة (*)."},
+{"cat": "mcq", "n": 41, "q": "Nuclear medicine is used to provide:", "opts": ["Both diagnostic and therapeutic tools", "Diagnostic tools only", "Therapeutic tools only", "Anatomic imaging only"], "c": 0, "exp": "الـ Nuclear medicine توفر أدوات تشخيصية وعلاجية."},
+{"cat": "mcq", "n": 42, "q": "The image shows the distribution of the radionuclide and hence of:", "opts": ["The electrons of the body", "The compound it is attached to, including its radiolabeled reaction products", "The patient's bones only", "The magnetic properties of tissue"], "c": 1, "exp": "الصورة تعكس توزيع المركب المرتبط به المشع ونواتج تفاعلاته."},
+{"cat": "mcq", "n": 43, "q": "Nuclear medicine studies can be targeted to:", "opts": ["Only the shape of organs", "Only bone fractures", "Very specific biologic processes underlying disease", "Only air-filled organs"], "c": 2, "exp": "يمكن توجيه الفحوصات لعمليات بيولوجية محددة جدًا وراء المرض."},
+{"cat": "mcq", "n": 44, "q": "The move from 2D to true 3D representation of radioactivity helped lead to:", "opts": ["Plain radiography only", "Film processing only", "CT, PET, SPECT and MRI", "The dose calibrator only"], "c": 2, "exp": "التمثيل ثلاثي الأبعاد ساعد على ظهور CT و PET و SPECT و MRI."},
+{"cat": "mcq", "n": 45, "q": "Roughly how many diagnostic imaging procedures were available, according to the book?", "opts": ["1000", "10,000", "100", "10"], "c": 2, "exp": "حسب الكتاب يوجد حوالي 100 إجراء تصوير تشخيصي."},
+{"cat": "mcq", "n": 46, "q": "PET is a powerful research tool because it measures:", "opts": ["Tissue samples after surgery", "Bone length", "Only organ size", "Rates of biologic processes quantitatively and noninvasively"], "c": 3, "exp": "الـ PET يقيس معدلات العمليات البيولوجية كميًا وبدون تدخل جراحي."},
+{"cat": "mcq", "n": 47, "q": "123I-sodium iodide is used to assess:", "opts": ["Renal function", "Thyroid function", "Myocardial perfusion", "Lung ventilation"], "c": 1, "exp": "الـ 123I-sodium iodide يقيّم وظيفة الغدة الدرقية."},
+{"cat": "mcq", "n": 48, "q": "In the procedures table, 131I-sodium iodide is linked to:", "opts": ["Coronary artery disease", "Pulmonary embolism", "Thyroid cancer", "Osteomyelitis"], "c": 2, "exp": "في الجدول يرتبط 131I-sodium iodide بسرطان الغدة الدرقية."},
+{"cat": "mcq", "n": 49, "q": "201Tl-thallous chloride is used to assess:", "opts": ["Myocardial perfusion", "Thyroid function", "Cerebral blood flow", "Renal function"], "c": 0, "exp": "الـ 201Tl-thallous chloride يقيّم Myocardial perfusion."},
+{"cat": "mcq", "n": 50, "q": "99mTc-MDP can help differentiate:", "opts": ["Epilepsy from dementia", "Gastritis from ulcer", "Asthma from bronchitis", "Osteomyelitis from cellulitis"], "c": 3, "exp": "الـ 99mTc-MDP يساعد في التفريق بين Osteomyelitis و Cellulitis."},
+{"cat": "mcq", "n": 51, "q": "18F-FDG PET measures:", "opts": ["Glucose metabolism", "Hepatic excretion", "Lung ventilation", "Renal filtration"], "c": 0, "exp": "الـ 18F-FDG PET يقيس Glucose metabolism."},
+{"cat": "mcq", "n": 52, "q": "Which two forms of radiation are of principal interest in nuclear medicine?", "opts": ["Infrared and microwave", "Sound and heat", "Ultrasound and radio waves", "Particulate and electromagnetic"], "c": 3, "exp": "الشكلان المهمان هما الإشعاع الجسيمي والكهرومغناطيسي."},
+{"cat": "mcq", "n": 53, "q": "Electromagnetic radiation also shows which behavior in interactions with matter?", "opts": ["Chemical behavior", "Magnetic storage", "Gravitational behavior", "Wavelike behavior"], "c": 3, "exp": "الإشعاع الكهرومغناطيسي يُظهر سلوكًا موجيًا عند التفاعل مع المادة."},
+{"cat": "mcq", "n": 54, "q": "Discrete packets of electromagnetic energy are called:", "opts": ["Nucleons", "Positrons", "Deuterons", "Photons (quanta)"], "c": 3, "exp": "الحزم المنفصلة من الطاقة الكهرومغناطيسية تسمى Photons (quanta)."},
+{"cat": "mcq", "n": 55, "q": "Radioactive decay processes emit radiation that is:", "opts": ["Electromagnetic only", "Both particulate and electromagnetic", "Neither form", "Particulate only"], "c": 1, "exp": "التحلل الإشعاعي يصدر إشعاعًا جسيميًا وكهرومغناطيسيًا."},
+{"cat": "mcq", "n": 56, "q": "Characteristic radiation is produced when:", "opts": ["A neutron changes into a proton", "A positron annihilates", "A nucleus captures a neutron", "An electron drops from an outer to an inner shell"], "c": 3, "exp": "الـ Characteristic radiation ينتج عند نزول إلكترون من مدار خارجي لداخلي."},
+{"cat": "mcq", "n": 57, "q": "The allowed motions in the shell model are determined by:", "opts": ["Nuclear quantum numbers", "The atomic mass only", "The patient's temperature", "Chemical bonds"], "c": 0, "exp": "الحركات المسموحة تحددها Nuclear quantum numbers."},
+{"cat": "mcq", "n": 58, "q": "The main difference between metastable and excited states is that metastable states:", "opts": ["Have no energy", "Are completely stable", "Have relatively long lifetimes", "Contain no neutrons"], "c": 2, "exp": "الـ Metastable states أعمارها طويلة نسبيًا."},
+{"cat": "mcq", "n": 59, "q": "Radioactive decay is a process in which:", "opts": ["Two molecules react chemically", "A stable atom gains electrons", "A nucleus becomes permanently less stable", "An unstable nucleus transforms into a more stable one, releasing energy"], "c": 3, "exp": "التحلل هو تحول نواة غير مستقرة إلى أكثر استقرارًا مع إطلاق طاقة."},
+{"cat": "mcq", "n": 60, "q": "Radioactive decay is basically a:", "opts": ["Mechanical process", "Chemical process of outer electrons", "Biologic process", "Nuclear process caused by nuclear instability"], "c": 3, "exp": "التحلل عملية نووية سببها عدم استقرار النواة."},
+{"cat": "mcq", "n": 61, "q": "Compared with the original atom, the total mass of all decay products is:", "opts": ["Doubled", "Less", "Greater", "Exactly equal"], "c": 1, "exp": "كتلة نواتج التحلل أقل لأن جزءًا منها يتحول إلى طاقة."},
+{"cat": "mcq", "n": 62, "q": "The total mass-energy converted during decay is called the:", "opts": ["Decay factor", "Binding constant", "Specific activity", "Transition energy (Q)"], "c": 3, "exp": "الطاقة الكلية المتحولة تسمى Transition energy (Q)."},
+{"cat": "mcq", "n": 63, "q": "Which is NOT listed as a characteristic property of a radionuclide?", "opts": ["Its chemical valence in a compound", "Transition energy", "Average lifetime of the nucleus", "Mode of decay"], "c": 0, "exp": "الـ Chemical valence خاصية كيميائية وليست من خصائص الـ radionuclide."},
+{"cat": "mcq", "n": 64, "q": "The term radioisotope should strictly be used:", "opts": ["For any radiopharmaceutical", "Only for positron emitters", "For any stable atom", "When identifying a radioactive member of an isotopic family"], "c": 3, "exp": "مصطلح radioisotope يخص العضو المشع ضمن عائلة نظائر."},
+{"cat": "mcq", "n": 65, "q": "Chemical reactions mainly involve:", "opts": ["The neutrons", "The outermost orbital electrons", "The protons of the nucleus", "The K-shell only"], "c": 1, "exp": "التفاعلات الكيميائية تخص الإلكترونات الخارجية."},
+{"cat": "mcq", "n": 66, "q": "The chemical state of an atom affects its radioactive characteristics:", "opts": ["Yes, it changes the emission type", "No, radioactive and chemical properties are independent", "Yes, it doubles the half-life", "Only for positron emitters"], "c": 1, "exp": "الخصائص الإشعاعية والكيميائية مستقلة عن بعضها."},
+{"cat": "mcq", "n": 67, "q": "A radioactive tracer behaves in physiologic processes:", "opts": ["Exactly like its stable counterpart", "Completely differently from the stable element", "Only outside cells", "Only as a gas"], "c": 0, "exp": "الـ tracer المشع يسلك مثل نظيره المستقر تمامًا."},
+{"cat": "mcq", "n": 68, "q": "In beta-minus decay, essentially:", "opts": ["Two protons and two neutrons are emitted", "An orbital electron is captured", "A proton is transformed into a neutron and a positron", "A neutron is transformed into a proton and an electron"], "c": 3, "exp": "في beta-minus decay يتحول النيوترون إلى بروتون وإلكترون."},
+{"cat": "mcq", "n": 69, "q": "Besides the beta particle, what is ejected in beta-minus decay?", "opts": ["A proton", "A neutrino", "Two 511 keV photons", "An alpha particle"], "c": 1, "exp": "ينبعث مع جسيم بيتا neutrino."},
+{"cat": "mcq", "n": 70, "q": "Which group decays solely by beta-minus emission?", "opts": ["3H, 14C, 32P", "99mTc, 111In, 123I", "131I, 133Xe, 137Cs", "11C, 13N, 15O"], "c": 0, "exp": "الـ 3H و 14C و 32P تتحلل بـ beta-minus فقط."},
+{"cat": "mcq", "n": 71, "q": "Which group decays by (β−, γ) emission?", "opts": ["18F, 82Rb, 15O", "11C, 13N, 15O", "131I, 133Xe, 137Cs", "3H, 14C, 32P"], "c": 2, "exp": "الـ 131I و 133Xe و 137Cs تتحلل بنمط (β−, γ)."},
+{"cat": "mcq", "n": 72, "q": "The energy spectrum of beta particles is:", "opts": ["Always 511 keV", "Continuous", "A single discrete value", "Zero"], "c": 1, "exp": "طيف طاقة جسيمات بيتا مستمر Continuous."},
+{"cat": "mcq", "n": 73, "q": "Gamma rays are emitted with:", "opts": ["An energy of 511 keV only", "Precise, discrete energy values", "No energy", "A continuous spectrum of energies"], "c": 1, "exp": "أشعة gamma لها قيم طاقة محددة ومنفصلة."},
+{"cat": "mcq", "n": 74, "q": "In positron decay:", "opts": ["A proton is transformed into a neutron and a positron", "An electron is transferred between shells", "A neutron is transformed into a proton and an electron", "A nucleus emits a helium nucleus"], "c": 0, "exp": "في positron decay يتحول البروتون إلى نيوترون و positron."},
+{"cat": "mcq", "n": 75, "q": "The short-lived \"atom\" formed by a positron and an electron is called:", "opts": ["Deuterium", "Positronium", "Tritium", "Isomer"], "c": 1, "exp": "الذرة قصيرة العمر من positron وإلكترون تسمى Positronium."},
+{"cat": "mcq", "n": 76, "q": "The approximate lifetime of positronium is:", "opts": ["10⁻¹⁰ second", "10 seconds", "110 minutes", "10⁻² second"], "c": 0, "exp": "عمر الـ Positronium حوالي 10⁻¹⁰ ثانية."},
+{"cat": "mcq", "n": 77, "q": "Annihilation of a positron with an electron produces:", "opts": ["Two 511 keV photons in nearly opposite directions", "Two 364 keV photons at 90 degrees", "One 140 keV photon", "One alpha particle"], "c": 0, "exp": "الفناء ينتج فوتونين 511 keV في اتجاهين متعاكسين تقريبًا."},
+{"cat": "mcq", "n": 78, "q": "Radioactive decay is described as spontaneous because:", "opts": ["It happens only when heated", "All nuclei decay at the same moment", "It needs a chemical catalyst", "The exact moment a nucleus will decay cannot be predicted"], "c": 3, "exp": "تلقائي لأنه لا يمكن التنبؤ بلحظة تحلل نواة معينة."},
+{"cat": "mcq", "n": 79, "q": "The decay constant is:", "opts": ["The energy of each gamma ray", "The fraction of atoms decaying per unit time", "The total number of atoms in a sample", "The mass of the daughter nucleus"], "c": 1, "exp": "الـ decay constant هو نسبة الذرات المتحللة في وحدة الزمن."},
+{"cat": "mcq", "n": 80, "q": "The decay constant is:", "opts": ["A characteristic value for each radionuclide", "Equal to the half-life", "The same for all radionuclides", "Changed by chemical reactions"], "c": 0, "exp": "الـ decay constant قيمة مميزة لكل radionuclide."},
+{"cat": "mcq", "n": 81, "q": "The SI unit of activity is the:", "opts": ["Sievert (Sv)", "Curie (Ci)", "Becquerel (Bq)", "Gray (Gy)"], "c": 2, "exp": "وحدة النشاط في النظام الدولي هي Becquerel."},
+{"cat": "mcq", "n": 82, "q": "One becquerel equals:", "opts": ["1 disintegration per minute", "1 disintegration per second", "10⁶ disintegrations per second", "3.7 x 10¹⁰ disintegrations per second"], "c": 1, "exp": "واحد Bq يساوي تحلل واحد في الثانية."},
+{"cat": "mcq", "n": 83, "q": "One curie equals:", "opts": ["1 dps", "3.7 x 10⁶ dps", "3.7 x 10¹⁰ dps", "2.22 x 10¹² dps"], "c": 2, "exp": "واحد Ci يساوي 3.7 x 10¹⁰ تحلل في الثانية."},
+{"cat": "mcq", "n": 84, "q": "One curie expressed in disintegrations per minute equals:", "opts": ["2.22 x 10⁶ dpm", "3.7 x 10¹⁰ dpm", "2.22 x 10¹² dpm", "60 dpm"], "c": 2, "exp": "بالضرب في 60 يصبح Ci مساويًا 2.22 x 10¹² dpm."},
+{"cat": "mcq", "n": 85, "q": "1 MBq equals:", "opts": ["10⁻⁶ disintegrations per second", "10⁹ disintegrations per second", "10³ disintegrations per second", "10⁶ disintegrations per second"], "c": 3, "exp": "الـ Mega تعني 10⁶ إذن 1 MBq = 10⁶ dps."},
+{"cat": "mcq", "n": 86, "q": "1 GBq equals:", "opts": ["10³ disintegrations per second", "10¹² disintegrations per second", "10⁶ disintegrations per second", "10⁹ disintegrations per second"], "c": 3, "exp": "الـ Giga تعني 10⁹ إذن 1 GBq = 10⁹ dps."},
+{"cat": "mcq", "n": 87, "q": "Activities used in nuclear medicine studies are typically in the range:", "opts": ["TBq to PBq", "Exactly 1 Ci", "Bq to 10 Bq", "MBq to GBq"], "c": 3, "exp": "الأنشطة المعتادة تتراوح من MBq إلى GBq."},
+{"cat": "mcq", "n": 88, "q": "A sample has N = 1000 atoms and a decay constant of 0.1 sec⁻¹. Its initial activity is about:", "opts": ["10 Bq", "1000 Bq", "100 Bq", "900 Bq"], "c": 2, "exp": "النشاط = λN = 0.1 × 1000 = 100 Bq."},
+{"cat": "mcq", "n": 89, "q": "For the same sample, using 1-second steps, the atoms remaining after 2 seconds are about:", "opts": ["729", "900", "800", "810"], "c": 3, "exp": "بعد ثانية يتبقى 900 وبعد ثانيتين 810."},
+{"cat": "mcq", "n": 90, "q": "For the same sample, using 1-second steps, the atoms remaining after 3 seconds are about:", "opts": ["729", "656", "810", "700"], "c": 0, "exp": "بعد ثلاث ثوانٍ: 810 × 0.9 = 729."},
+{"cat": "mcq", "n": 91, "q": "Half-life is the time required for:", "opts": ["Activity to double", "Activity to decay to 10%", "All atoms to decay", "Activity to decay to 50% of its initial level"], "c": 3, "exp": "الـ Half-life هو زمن انخفاض النشاط إلى 50%."},
+{"cat": "mcq", "n": 92, "q": "The relation between half-life and decay constant is:", "opts": ["T1/2 = 0.693 / λ", "T1/2 = 0.693 x λ", "T1/2 = 1 / λ²", "T1/2 = λ / 0.693"], "c": 0, "exp": "العلاقة هي T1/2 = 0.693 / λ."},
+{"cat": "mcq", "n": 93, "q": "From the decay-factor table, the fraction of 99mTc remaining after 6 hours is about:", "opts": ["0.707", "0.891", "0.500", "0.250"], "c": 2, "exp": "الـ 6 ساعات تقارب half-life لـ 99mTc فيتبقى 0.500."},
+{"cat": "mcq", "n": 94, "q": "From the decay-factor table, the fraction of 99mTc remaining after 3 hours is about:", "opts": ["0.707", "0.354", "0.630", "0.500"], "c": 0, "exp": "من الجدول يتبقى بعد 3 ساعات حوالي 0.707."},
+{"cat": "mcq", "n": 95, "q": "A vial contains 400 MBq of 99mTc. After 12 hours the activity is about:", "opts": ["200 MBq", "50 MBq", "100 MBq", "0 MBq"], "c": 2, "exp": "بعد 12 ساعة (عمرين نصفيين) يتبقى 400 ÷ 4 = 100 MBq."},
+{"cat": "mcq", "n": 96, "q": "Perhaps the simplest method for determining decay factors is:", "opts": ["Weighing the sample", "Using a collimator", "Using tables of decay factors", "Measuring the temperature"], "c": 2, "exp": "أبسط طريقة هي استخدام جداول decay factors."},
+{"cat": "mcq", "n": 97, "q": "An unstable nucleus releases energy during decay by emitting:", "opts": ["Whole atoms only", "Sound waves", "Particles, photons, or both", "Molecules only"], "c": 2, "exp": "النواة تطلق الطاقة كجسيمات أو فوتونات أو كليهما."},
+{"cat": "mcq", "n": 98, "q": "In some decay modes, besides nuclear mass, which mass is converted into energy?", "opts": ["Mass of the container", "Molecular mass of water", "Electron mass", "Photon mass"], "c": 2, "exp": "في بعض الأنماط تتحول أيضًا كتلة الإلكترون إلى طاقة."},
+{"cat": "mcq", "n": 99, "q": "In beta-minus decay, the released energy is carried by the electron and neutrino as:", "opts": ["Chemical energy", "Kinetic energy", "Heat stored in the nucleus", "Magnetic energy"], "c": 1, "exp": "الطاقة يحملها الإلكترون و neutrino كطاقة حركية."},
+{"cat": "mcq", "n": 100, "q": "14C decays by beta-minus emission to:", "opts": ["13N", "14B", "14N", "12C"], "c": 2, "exp": "الـ 14C يتحول بـ beta-minus إلى 14N."},
+{"cat": "mcq", "n": 101, "q": "In the decay scheme figure, the transition energy (Q) of 14C is:", "opts": ["0.511 MeV", "1.02 MeV", "0.427 MeV", "0.156 MeV"], "c": 3, "exp": "قيمة Q لـ 14C في الشكل هي 0.156 MeV."},
+{"cat": "mcq", "n": 102, "q": "In the decay scheme figure, 133Xe decays to:", "opts": ["137Ba", "133I", "133Cs", "131Xe"], "c": 2, "exp": "الـ 133Xe يتحلل إلى 133Cs."},
+{"cat": "mcq", "n": 103, "q": "If beta-minus decay leaves the daughter in an excited state, it promptly:", "opts": ["Emits a gamma ray", "Emits a proton", "Becomes stable without emission", "Captures a neutron"], "c": 0, "exp": "النواة المثارة تطلق gamma ray فورًا."},
+{"cat": "mcq", "n": 104, "q": "In (β−, γ) decay, the transition energy between parent and daughter ground state is:", "opts": ["A fixed characteristic value", "Random for every atom", "Always zero", "Dependent on chemical state"], "c": 0, "exp": "طاقة الانتقال بين الأصل والحالة الأرضية للناتج ثابتة ومميزة."},
+{"cat": "mcq", "n": 105, "q": "In positron decay, which particles are ejected from the nucleus?", "opts": ["A neutron and an alpha particle", "An electron and a proton", "A positron and a neutrino", "Two electrons"], "c": 2, "exp": "في positron decay ينبعث positron و neutrino."},
+{"cat": "mcq", "n": 106, "q": "As time passes, a radioactive sample shows:", "opts": ["Constant activity", "A decrease in both the number of radioactive atoms and the activity", "A decrease in atoms but constant activity", "An increase in activity"], "c": 1, "exp": "مع الوقت يقل عدد الذرات المشعة والنشاط معًا."},
+{"cat": "mcq", "n": 107, "q": "The decay factor reflects the disappearance of:", "opts": ["All atoms in one interval", "A constant fraction of activity in a given time interval", "The daughter nuclei only", "A constant number of atoms in every interval"], "c": 1, "exp": "الـ decay factor يعبر عن اختفاء نسبة ثابتة من النشاط في فترة معينة."},
+{"cat": "mcq", "n": 108, "q": "Which of these are subunits or multiples of the curie?", "opts": ["Milligray and kilogray", "Megavolt and kilovolt", "Millisievert and microsievert", "Millicurie, microcurie, nanocurie and kilocurie"], "c": 3, "exp": "وحدات Curie منها millicurie و microcurie و nanocurie و kilocurie."},
+{"cat": "mcq", "n": 109, "q": "From the decay-factor table, the fraction of 99mTc remaining after 1 hour is:", "opts": ["0.707", "0.972", "0.891", "0.794"], "c": 2, "exp": "من الجدول يتبقى بعد ساعة 0.891."},
+{"cat": "mcq", "n": 110, "q": "From the decay-factor table, the fraction of 99mTc remaining after 2 hours is:", "opts": ["0.794", "0.500", "0.891", "0.630"], "c": 0, "exp": "من الجدول يتبقى بعد ساعتين 0.794."},
+{"cat": "mcq", "n": 111, "q": "From the decay-factor table, the fraction of 99mTc remaining after 4 hours is:", "opts": ["0.630", "0.707", "0.445", "0.561"], "c": 0, "exp": "من الجدول يتبقى بعد 4 ساعات 0.630."},
+{"cat": "mcq", "n": 112, "q": "Tables of decay factors are available from:", "opts": ["CT image files", "Radiopharmaceutical vendors and instrument manufacturers", "Patients' records", "Blood banks"], "c": 1, "exp": "الجداول توفرها شركات radiopharmaceuticals ومصنعو الأجهزة."},
+{"cat": "mcq", "n": 113, "q": "Besides tables, decay factors can be found using:", "opts": ["A collimator", "A lead pig", "A light guide", "Pocket calculators with exponential functions"], "c": 3, "exp": "يمكن حسابها بآلة حاسبة بها الدوال الأسية."},
+{"cat": "mcq", "n": 114, "q": "Most naturally occurring radionuclides are:", "opts": ["Very short-lived positron emitters", "Ideal for metabolic studies", "Very long-lived and/or very heavy elements", "All produced in cyclotrons"], "c": 2, "exp": "أغلب المشعات الطبيعية طويلة العمر جدًا و/أو عناصر ثقيلة."},
+{"cat": "mcq", "n": 115, "q": "An example of a long-lived natural radionuclide is:", "opts": ["18F", "40K", "99mTc", "15O"], "c": 1, "exp": "الـ 40K مثال لمشع طبيعي طويل العمر."},
+{"cat": "mcq", "n": 116, "q": "Radionuclides used in modern nuclear medicine are:", "opts": ["All naturally occurring", "Manufactured (artificial)", "Stable isotopes", "All extracted directly from soil"], "c": 1, "exp": "المشعات المستخدمة حديثًا مصنّعة صناعيًا."},
+{"cat": "mcq", "n": 117, "q": "Artificial radionuclides are made by:", "opts": ["Exposing atoms to visible light", "Bombarding stable nuclei with subnuclear particles", "Heating stable compounds", "Dissolving metals in acid"], "c": 1, "exp": "تُصنع بقذف أنوية مستقرة بجسيمات دون نووية."},
+{"cat": "mcq", "n": 118, "q": "In a nuclear reactor, the fuel shown is:", "opts": ["Uranium", "Iodine", "Technetium", "Lead"], "c": 0, "exp": "وقود المفاعل في الشكل هو Uranium."},
+{"cat": "mcq", "n": 119, "q": "The reactor component used to control the chain reaction is the:", "opts": ["Dees", "Collimator", "Light guide", "Control rods"], "c": 3, "exp": "الـ Control rods تتحكم في التفاعل المتسلسل."},
+{"cat": "mcq", "n": 120, "q": "Charged-particle accelerators are used to accelerate:", "opts": ["Neutrinos only", "Neutrons only", "Gamma rays", "Protons, deuterons and alpha particles"], "c": 3, "exp": "المعجلات تسرع البروتونات و deuterons وجسيمات alpha."},
+{"cat": "mcq", "n": 121, "q": "A deuteron is a nucleus of:", "opts": ["4He", "2H", "1H", "12C"], "c": 1, "exp": "الـ deuteron هو نواة 2H."},
+{"cat": "mcq", "n": 122, "q": "An alpha particle is a nucleus of:", "opts": ["14N", "3H", "4He", "2H"], "c": 2, "exp": "جسيم alpha هو نواة 4He."},
+{"cat": "mcq", "n": 123, "q": "The most widely used accelerator for medical radionuclide production is the:", "opts": ["X-ray tube", "Linear accelerator", "Van de Graaff accelerator", "Cyclotron"], "c": 3, "exp": "الـ Cyclotron هو أكثر المعجلات استخدامًا لإنتاج المشعات الطبية."},
+{"cat": "mcq", "n": 124, "q": "The hollow semicircular electrodes of a cyclotron are called:", "opts": ["Dees", "Pigs", "Dynodes", "Septa"], "c": 0, "exp": "الأقطاب نصف الدائرية المجوفة تسمى Dees."},
+{"cat": "mcq", "n": 125, "q": "The dees are positioned:", "opts": ["Inside a gamma camera crystal", "Between the poles of a large electromagnet", "Outside any magnetic field", "Within the reactor coolant"], "c": 1, "exp": "توضع الـ Dees بين قطبي مغناطيس كهربي كبير."},
+{"cat": "mcq", "n": 126, "q": "The ion source of a cyclotron is located:", "opts": ["Near the center of the dees", "Inside the magnet coils", "At the outer target only", "Outside the vacuum tank"], "c": 0, "exp": "مصدر الأيونات يقع قرب مركز الـ Dees."},
+{"cat": "mcq", "n": 127, "q": "The components of a cyclotron are contained in:", "opts": ["A vacuum tank", "A compressed-air chamber", "An oil-filled box", "A water bath"], "c": 0, "exp": "مكونات الـ cyclotron داخل Vacuum tank."},
+{"cat": "mcq", "n": 128, "q": "The voltage applied across the dees is:", "opts": ["No voltage", "High-frequency alternating voltage", "Household battery voltage", "Constant low direct voltage"], "c": 1, "exp": "يُطبق على الـ Dees جهد متردد عالي التردد."},
+{"cat": "mcq", "n": 129, "q": "Which radionuclide is given in the book as produced by charged-particle accelerators?", "opts": ["226Ra", "40K", "Natural uranium", "111In"], "c": 3, "exp": "الـ 111In مذكور كناتج من المعجلات."},
+{"cat": "mcq", "n": 130, "q": "The common production reaction of 18F is:", "opts": ["16O(p,α)13N", "18O(p,n)18F", "68Zn(p,2n)67Ga", "14N(p,α)11C"], "c": 1, "exp": "الإنتاج الشائع لـ 18F هو 18O(p,n)18F."},
+{"cat": "mcq", "n": 131, "q": "The reaction 14N(p,α) produces:", "opts": ["15O", "13N", "18F", "11C"], "c": 3, "exp": "التفاعل 14N(p,α) ينتج 11C."},
+{"cat": "mcq", "n": 132, "q": "The reaction 16O(p,α) produces:", "opts": ["18F", "13N", "11C", "123I"], "c": 1, "exp": "التفاعل 16O(p,α) ينتج 13N."},
+{"cat": "mcq", "n": 133, "q": "67Ga can be produced by:", "opts": ["18O(p,n)18F", "68Zn(p,2n)67Ga", "14N(d,n)15O", "10B(d,n)11C"], "c": 1, "exp": "يمكن إنتاج 67Ga بتفاعل 68Zn(p,2n)67Ga."},
+{"cat": "mcq", "n": 134, "q": "Cyclotron products are usually carrier free because:", "opts": ["They have long half-lives", "They are always gases", "No target is used", "Adding positive charge changes the atomic number"], "c": 3, "exp": "إضافة شحنة موجبة تغير العدد الذري فيكون الناتج carrier free."},
+{"cat": "mcq", "n": 135, "q": "Compared with nuclear reactors, cyclotrons generally produce:", "opts": ["Much larger quantities of radioactivity", "Only beta-minus emitters", "Smaller quantities of radioactivity", "Only stable isotopes"], "c": 2, "exp": "الـ cyclotrons تنتج كميات نشاط أقل من المفاعلات."},
+{"cat": "mcq", "n": 136, "q": "In most cyclotron activation processes, what is added to the nucleus?", "opts": ["Orbital electrons", "No charge", "Negative charge", "Positive charge"], "c": 3, "exp": "معظم تفاعلات التنشيط تضيف شحنة موجبة للنواة."},
+{"cat": "mcq", "n": 137, "q": "Short-lived positron emitters often need:", "opts": ["Natural mining", "A gamma camera for production", "An on-site biomedical cyclotron", "Storage for several months"], "c": 2, "exp": "قصر العمر يستلزم وجود biomedical cyclotron في الموقع."},
+{"cat": "mcq", "n": 138, "q": "The main factor limiting widespread use of cyclotrons is:", "opts": ["They cannot accelerate protons", "They work only without magnets", "High cost of owning and operating them", "Lack of any useful products"], "c": 2, "exp": "العائق الرئيسي هو التكلفة العالية للامتلاك والتشغيل."},
+{"cat": "mcq", "n": 139, "q": "The half-life of 18F is about:", "opts": ["2 minutes", "110 minutes", "6 hours", "8 days"], "c": 1, "exp": "عمر النصف لـ 18F حوالي 110 دقيقة."},
+{"cat": "mcq", "n": 140, "q": "FDG is a measure of:", "opts": ["Lung ventilation", "Bone density", "Metabolic rate for glucose", "Renal filtration only"], "c": 2, "exp": "الـ FDG يقيس معدل أيض الجلوكوز."},
+{"cat": "mcq", "n": 141, "q": "The most widely used positron-emitting radiopharmaceutical is:", "opts": ["15O water", "18F-FDG", "11C-glucose", "82Rb chloride"], "c": 1, "exp": "الـ 18F-FDG هو أكثر مشعات positron استخدامًا."},
+{"cat": "mcq", "n": 142, "q": "Natural heavy radionuclides such as uranium and radium are:", "opts": ["The main tracers in PET", "Used for bone scans daily", "Unimportant in metabolic or physiologic processes", "Very short-lived"], "c": 2, "exp": "المشعات الطبيعية الثقيلة غير مهمة في العمليات الأيضية أو الفسيولوجية."},
+{"cat": "mcq", "n": 143, "q": "In the reactor figure, which component surrounds the fuel to slow neutrons?", "opts": ["Dees", "Collimator", "Deflector", "Moderator"], "c": 3, "exp": "الـ Moderator يحيط بالوقود لإبطاء النيوترونات."},
+{"cat": "mcq", "n": 144, "q": "In the reactor figure, samples are inserted and removed through a:", "opts": ["Vacuum pump", "Light guide", "Ion source", "Pneumatic line"], "c": 3, "exp": "العينات تدخل وتخرج عبر Pneumatic line."},
+{"cat": "mcq", "n": 145, "q": "In the reactor figure, heat is carried away by the:", "opts": ["Coolant", "Septa", "Magnet", "Target foil"], "c": 0, "exp": "الـ Coolant ينقل الحرارة بعيدًا."},
+{"cat": "mcq", "n": 146, "q": "The ion source of a cyclotron is typically:", "opts": ["A photomultiplier tube", "A NaI(Tl) crystal", "An electrical arc device in a gas", "A uranium rod"], "c": 2, "exp": "مصدر الأيونات عادةً قوس كهربي داخل غاز."},
+{"cat": "mcq", "n": 147, "q": "The vacuum inside a cyclotron tank is about:", "opts": ["1 atm", "10⁻³ Pa", "10 atm", "10⁵ Pa"], "c": 1, "exp": "الضغط داخل الخزان حوالي 10⁻³ Pa."},
+{"cat": "mcq", "n": 148, "q": "During cyclotron operation, particles are generated by the ion source:", "opts": ["Only once a day", "By chemical reaction", "In bursts", "By radioactive decay of the dees"], "c": 2, "exp": "الجسيمات تتولد من مصدر الأيونات على دفعات bursts."},
+{"cat": "mcq", "n": 149, "q": "The AC voltage across the dees is generated by a:", "opts": ["Dose calibrator", "Moderator", "Gamma camera", "High-frequency oscillator"], "c": 3, "exp": "الجهد المتردد يولده High-frequency oscillator."},
+{"cat": "mcq", "n": 150, "q": "In the cyclotron figure, the beam is directed out to the target by the:", "opts": ["Control rod", "Pressure vessel", "Electrostatic deflector", "Collimator"], "c": 2, "exp": "الـ Electrostatic deflector يوجه الشعاع نحو الهدف."},
+{"cat": "mcq", "n": 151, "q": "Besides radionuclide production, these accelerators are used in:", "opts": ["Ultrasound imaging", "Film development", "High-energy nuclear physics research", "Blood typing"], "c": 2, "exp": "تُستخدم المعجلات أيضًا في أبحاث High-energy nuclear physics."},
+{"cat": "mcq", "n": 152, "q": "Which reaction produces 11C?", "opts": ["68Zn(p,2n)", "10B(d,n)", "12C(d,n)", "20Ne(d,α)"], "c": 1, "exp": "الـ 11C ينتج بتفاعل 10B(d,n)."},
+{"cat": "mcq", "n": 153, "q": "Which reaction produces 13N?", "opts": ["12C(d,n)", "18O(p,n)", "111Cd(p,n)", "10B(d,n)"], "c": 0, "exp": "الـ 13N ينتج بتفاعل 12C(d,n)."},
+{"cat": "mcq", "n": 154, "q": "Which pair of reactions produces 15O?", "opts": ["14N(d,n) and 15N(p,n)", "16O(p,α) and 12C(d,n)", "18O(p,n) and 20Ne(d,α)", "14N(p,α) and 10B(d,n)"], "c": 0, "exp": "الـ 15O ينتج بـ 14N(d,n) و 15N(p,n)."},
+{"cat": "mcq", "n": 155, "q": "Besides 18O(p,n), 18F can be produced by:", "opts": ["14N(d,n)", "68Zn(p,2n)", "20Ne(d,α)", "201Hg(d,2n)"], "c": 2, "exp": "يمكن إنتاج 18F أيضًا بتفاعل 20Ne(d,α)."},
+{"cat": "mcq", "n": 156, "q": "Which pair of reactions produces 111In?", "opts": ["10B(d,n) and 14N(p,α)", "18O(p,n) and 20Ne(d,α)", "12C(d,n) and 16O(p,α)", "109Ag(α,2n) and 111Cd(p,n)"], "c": 3, "exp": "الـ 111In ينتج بـ 109Ag(α,2n) و 111Cd(p,n)."},
+{"cat": "mcq", "n": 157, "q": "The reaction 122Te(d,n) produces:", "opts": ["111In", "201Tl", "67Ga", "123I"], "c": 3, "exp": "التفاعل 122Te(d,n) ينتج 123I."},
+{"cat": "mcq", "n": 158, "q": "The reaction 201Hg(d,2n) in the table produces:", "opts": ["201Tl", "111In", "67Ga", "123I"], "c": 0, "exp": "التفاعل 201Hg(d,2n) ينتج 201Tl."},
+{"cat": "mcq", "n": 159, "q": "The natural abundance of the target isotope 18O is about:", "opts": ["0.20%", "48.2%", "18.8%", "99.8%"], "c": 0, "exp": "الوفرة الطبيعية لـ 18O حوالي 0.20%."},
+{"cat": "mcq", "n": 160, "q": "Cyclotron positron emitters are attractive for imaging because of:", "opts": ["High photon/particle emission ratios in β+ decay", "Very long half-lives", "Emission of alpha particles", "Absence of any photons"], "c": 0, "exp": "لأن نسبة انبعاث الفوتونات والجسيمات في β+ decay عالية."},
+{"cat": "mcq", "n": 161, "q": "FDG has a wide range of clinical applications in:", "opts": ["Bone density only", "Lung ventilation only", "Dental and skin imaging only", "Heart, brain and especially cancer imaging"], "c": 3, "exp": "الـ FDG له تطبيقات في القلب والمخ وخاصة تصوير السرطان."},
+{"cat": "mcq", "n": 162, "q": "131I as iodide ion is useful for:", "opts": ["Bone perfusion only", "Renal cortical imaging", "Lung ventilation", "Thyroid uptake studies and thyroid therapy"], "c": 3, "exp": "الـ 131I كأيون iodide يفيد في دراسة وعلاج الغدة الدرقية."},
+{"cat": "mcq", "n": 163, "q": "Most nuclear medicine studies use radiopharmaceuticals because:", "opts": ["Elemental radionuclides have a limited range of useful biologic properties", "Elemental radionuclides are never radioactive", "Compounds stop radioactive decay", "Compounds remove the half-life"], "c": 0, "exp": "العناصر المشعة وحدها خصائصها البيولوجية المفيدة محدودة."},
+{"cat": "mcq", "n": 164, "q": "For external detection of a radionuclide inside the body, the suitable emissions are:", "opts": ["Auger electrons", "Photons or gamma rays", "Beta particles only", "Alpha particles"], "c": 1, "exp": "الرصد الخارجي يحتاج فوتونات أو gamma rays."},
+{"cat": "mcq", "n": 165, "q": "The preferred half-life for clinical applications is:", "opts": ["Minutes to hours", "Thousands of years", "Microseconds", "Many years"], "c": 0, "exp": "العمر النصفي المفضل إكلينيكيًا من دقائق إلى ساعات."},
+{"cat": "mcq", "n": 166, "q": "A half-life that is too short causes:", "opts": ["No emissions at all", "Problems of long-term storage", "Permanent patient radioactivity", "Insufficient time for preparation and injection"], "c": 3, "exp": "العمر القصير جدًا لا يترك وقتًا كافيًا للتحضير والحقن."},
+{"cat": "mcq", "n": 167, "q": "The half-life of 15O is about:", "opts": ["122 seconds", "13 hours", "6 hours", "110 minutes"], "c": 0, "exp": "عمر النصف لـ 15O حوالي 122 ثانية."},
+{"cat": "mcq", "n": 168, "q": "22Na is not used in human studies mainly because of its:", "opts": ["Gaseous form", "Very short half-life", "Long half-life (2.6 years)", "Lack of radioactivity"], "c": 2, "exp": "الـ 22Na عمره النصفي طويل (2.6 سنة)."},
+{"cat": "mcq", "n": 169, "q": "The specific activity of a radionuclide largely determines:", "opts": ["The colour of the compound", "The mass of compound introduced for a given radiation dose", "The type of collimator", "The size of the gamma camera"], "c": 1, "exp": "الـ specific activity تحدد كتلة المركب المعطاة لجرعة إشعاعية معينة."},
+{"cat": "mcq", "n": 170, "q": "Radionuclidic purity is the fraction of total radioactivity that is:", "opts": ["Emitted as beta particles", "Attached to the desired compound", "Lost by decay", "In the form of the desired radionuclide"], "c": 3, "exp": "الـ radionuclidic purity هي نسبة النشاط في صورة المشع المطلوب."},
+{"cat": "mcq", "n": 171, "q": "The required radionuclidic purity of 99mTc is higher than:", "opts": ["99.985%", "75%", "90%", "50%"], "c": 0, "exp": "النقاء المطلوب لـ 99mTc أعلى من 99.985%."},
+{"cat": "mcq", "n": 172, "q": "Elements preferred for their ability to form useful precursors include:", "opts": ["123I, 18F and 11C", "Lead and tungsten", "22Na and 137Cs", "40K, 226Ra and U"], "c": 0, "exp": "الـ 123I و 18F و 11C مفضلة لتكوين precursors مفيدة."},
+{"cat": "mcq", "n": 173, "q": "Which is one of the factors in choosing a radionuclide?", "opts": ["The colour of the vial", "The height of the camera", "The patient's blood group", "Cost and complexity of preparation"], "c": 3, "exp": "من عوامل الاختيار تكلفة وتعقيد التحضير."},
+{"cat": "mcq", "n": 174, "q": "In direct substitution labeling:", "opts": ["The radionuclide is never bonded", "A new element is added to change the biology", "The molecule is destroyed", "A stable atom is replaced by a radioactive atom of the same element"], "c": 3, "exp": "الإحلال المباشر يستبدل ذرة مستقرة بذرة مشعة لنفس العنصر."},
+{"cat": "mcq", "n": 175, "q": "11C-glucose, compared with normal glucose, has:", "opts": ["The same distribution and metabolism", "Uptake by bone only", "A completely different metabolism", "No cellular uptake"], "c": 0, "exp": "الـ 11C-glucose له نفس توزيع وأيض الجلوكوز العادي."},
+{"cat": "mcq", "n": 176, "q": "Creating an analog means:", "opts": ["Replacing an atom with the identical stable isotope", "Using the element in its natural form only", "Removing all radioactivity", "Modifying the original compound"], "c": 3, "exp": "الـ analog هو تعديل المركب الأصلي."},
+{"cat": "mcq", "n": 177, "q": "An advantage of analogs is that they can:", "opts": ["Remove the need for detectors", "Stop physical decay", "Make the radionuclide stable", "Change the rates of uptake, clearance or metabolism"], "c": 3, "exp": "الـ analogs يمكنها تغيير معدلات الأخذ أو الإخراج أو الأيض."},
+{"cat": "mcq", "n": 178, "q": "FDG is formed by replacing which group of glucose with 18F?", "opts": ["Hydroxyl group on the second carbon", "Carbonyl group on the first carbon", "Hydrogen on the third carbon", "Hydroxyl group on the sixth carbon"], "c": 0, "exp": "في FDG يحل 18F محل مجموعة hydroxyl على الكربون الثاني."},
+{"cat": "mcq", "n": 179, "q": "FDG in the metabolic pathway of glucose undergoes:", "opts": ["All the steps to CO2 and water", "No step and no uptake", "Only the first step", "Only the last step"], "c": 2, "exp": "الـ FDG يمر بالخطوة الأولى فقط من أيض الجلوكوز."},
+{"cat": "mcq", "n": 180, "q": "Accumulation of FDG in cells is proportional to:", "opts": ["The bone mineral content", "The blood pH", "The metabolic rate for glucose", "The body temperature"], "c": 2, "exp": "تراكم FDG يتناسب مع معدل أيض الجلوكوز."},
+{"cat": "mcq", "n": 181, "q": "FDG is a sensitive marker for:", "opts": ["Dental caries only", "Blood grouping", "Epilepsy, coronary artery disease and most cancers", "Simple skin color changes"], "c": 2, "exp": "الـ FDG مؤشر حساس للصرع وأمراض الشرايين التاجية ومعظم السرطانات."},
+{"cat": "mcq", "n": 182, "q": "Therapeutic radiopharmaceuticals are normally labeled with a:", "opts": ["Positron emitter only", "Pure gamma emitter", "Stable isotope", "Beta-minus emitter"], "c": 3, "exp": "العلاج يستخدم عادةً مشعات beta-minus."},
+{"cat": "mcq", "n": 183, "q": "A beta-minus emitter is useful in therapy because it:", "opts": ["Is detected only by CT", "Produces no cell damage", "Deposits radiation within a small radius", "Travels through the whole room"], "c": 2, "exp": "لأن beta-minus ترسب الإشعاع في نطاق صغير."},
+{"cat": "mcq", "n": 184, "q": "A therapeutic effect is obtained when the radiopharmaceutical:", "opts": ["Is not taken up by any cell", "Accumulates equally in all cells", "Accumulates more in cancer cells than in normal cells", "Decays completely before injection"], "c": 2, "exp": "التأثير العلاجي يتحقق بتراكمه في خلايا السرطان أكثر من الطبيعية."},
+{"cat": "mcq", "n": 185, "q": "The half-life of 99mTc is about:", "opts": ["8.04 days", "13.2 hours", "6.02 hours", "110 minutes"], "c": 2, "exp": "عمر النصف لـ 99mTc حوالي 6.02 ساعة."},
+{"cat": "mcq", "n": 186, "q": "The decay mode of 99mTc is:", "opts": ["Alpha decay", "Positron emission", "Isomeric transition", "Pure beta-minus decay"], "c": 2, "exp": "الـ 99mTc يتحلل بـ Isomeric transition."},
+{"cat": "mcq", "n": 187, "q": "The principal photon energy of 99mTc is:", "opts": ["140 keV", "511 keV", "159 keV", "364 keV"], "c": 0, "exp": "طاقة الفوتون الرئيسية لـ 99mTc هي 140 keV."},
+{"cat": "mcq", "n": 188, "q": "The principal photon energy of 131I is:", "opts": ["511 keV", "364 keV", "27 keV", "140 keV"], "c": 1, "exp": "طاقة الفوتون الرئيسية لـ 131I هي 364 keV."},
+{"cat": "mcq", "n": 189, "q": "The half-life of 131I is about:", "opts": ["6.02 hours", "13.2 hours", "8.04 days", "60.1 days"], "c": 2, "exp": "عمر النصف لـ 131I حوالي 8.04 يوم."},
+{"cat": "mcq", "n": 190, "q": "The half-life of 123I is about:", "opts": ["2 minutes", "60.1 days", "13.2 hours", "8.04 days"], "c": 2, "exp": "عمر النصف لـ 123I حوالي 13.2 ساعة."},
+{"cat": "mcq", "n": 191, "q": "Which radionuclide is used mainly for in vitro assays?", "opts": ["82Rb", "18F", "125I", "99mTc"], "c": 2, "exp": "الـ 125I يستخدم أساسًا في فحوصات in vitro."},
+{"cat": "mcq", "n": 192, "q": "The half-life of 82Rb is about:", "opts": ["3.04 days", "20.4 minutes", "14.3 days", "1.25 minutes"], "c": 3, "exp": "عمر النصف لـ 82Rb حوالي 1.25 دقيقة."},
+{"cat": "mcq", "n": 193, "q": "Which of the following is used mainly for therapy?", "opts": ["89Sr", "201Tl", "15O", "123I"], "c": 0, "exp": "الـ 89Sr يستخدم أساسًا للعلاج."},
+{"cat": "mcq", "n": 194, "q": "The half-life of 32P is about:", "opts": ["14.3 minutes", "50.5 years", "3.8 hours", "14.3 days"], "c": 3, "exp": "عمر النصف لـ 32P حوالي 14.3 يوم."},
+{"cat": "mcq", "n": 195, "q": "The half-life of 11C is about:", "opts": ["110 minutes", "20.4 minutes", "2.03 minutes", "9.97 minutes"], "c": 1, "exp": "عمر النصف لـ 11C حوالي 20.4 دقيقة."},
+{"cat": "mcq", "n": 196, "q": "The half-life of 13N is about:", "opts": ["122 seconds", "6 hours", "9.97 minutes", "20.4 minutes"], "c": 2, "exp": "عمر النصف لـ 13N حوالي 9.97 دقيقة."},
+{"cat": "mcq", "n": 197, "q": "201Tl decays by:", "opts": ["Alpha emission", "Positron emission", "Isomeric transition", "Electron capture"], "c": 3, "exp": "الـ 201Tl يتحلل بـ Electron capture."},
+{"cat": "mcq", "n": 198, "q": "111In emits principal photons of:", "opts": ["172 and 247 keV", "511 keV only", "140 keV only", "364 keV only"], "c": 0, "exp": "الـ 111In يصدر فوتونات رئيسية 172 و 247 keV."},
+{"cat": "mcq", "n": 199, "q": "99mTc-DMSA is used for:", "opts": ["Hepatic function", "Renal imaging", "Cerebral perfusion", "Bone scans"], "c": 1, "exp": "الـ 99mTc-DMSA يستخدم لتصوير الكلى."},
+{"cat": "mcq", "n": 200, "q": "99mTc-DTPA is used to assess:", "opts": ["Renal function", "Infection", "Myocardial perfusion", "Cerebral perfusion"], "c": 0, "exp": "الـ 99mTc-DTPA يقيّم وظيفة الكلى."},
+{"cat": "mcq", "n": 201, "q": "99mTc-HIDA is used to assess:", "opts": ["Bone metabolism", "Hepatic function", "Renal cortex", "Thyroid function"], "c": 1, "exp": "الـ 99mTc-HIDA يقيّم وظيفة الكبد."},
+{"cat": "mcq", "n": 202, "q": "99mTc-sestamibi is used for myocardial perfusion and also:", "opts": ["Bone pain therapy", "Breast cancer", "Lung ventilation", "Thyroid therapy"], "c": 1, "exp": "الـ 99mTc-sestamibi يستخدم أيضًا في سرطان الثدي."},
+{"cat": "mcq", "n": 203, "q": "MDP stands for:", "opts": ["Methyl dopamine phosphate", "Metastable diphosphate", "Mercapto diphenyl peptide", "Methylene diphosphonate"], "c": 3, "exp": "الـ MDP اختصار Methylene diphosphonate."},
+{"cat": "mcq", "n": 204, "q": "In most applications the radiopharmaceutical is injected and its emissions are detected by:", "opts": ["External imaging or counting systems", "Blood pressure monitors", "Ultrasound probes", "Surgical biopsy"], "c": 0, "exp": "الانبعاثات تُرصد بأنظمة تصوير أو عد خارجية."},
+{"cat": "mcq", "n": 205, "q": "The type and energy of emissions determine:", "opts": ["The patient's weight", "The price of lead", "The colour of the kit", "The availability of useful photons for counting or imaging"], "c": 3, "exp": "نوع وطاقة الانبعاثات يحددان توفر فوتونات مفيدة للعد أو التصوير."},
+{"cat": "mcq", "n": 206, "q": "Very long-lived radionuclides cause problems of:", "opts": ["Storage and disposal", "No radioactivity", "Rapid image loss", "Too little time for injection"], "c": 0, "exp": "المشعات طويلة العمر جدًا تسبب مشاكل تخزين وتخلص."},
+{"cat": "mcq", "n": 207, "q": "Radionuclidic contaminants arise during:", "opts": ["Image display", "Production of radionuclides", "Collimator cleaning", "Patient positioning"], "c": 1, "exp": "الملوثات المشعة تنشأ أثناء إنتاج المشعات."},
+{"cat": "mcq", "n": 208, "q": "The book's examples of elements used in direct substitution are:", "opts": ["Technetium, gallium and indium", "Rubidium, strontium and samarium", "Thallium, lead and uranium", "Hydrogen, carbon, nitrogen and oxygen"], "c": 3, "exp": "أمثلة الإحلال المباشر: الهيدروجين والكربون والنيتروجين والأكسجين."},
+{"cat": "mcq", "n": 209, "q": "Fluorine and iodine are examples used in analogs because they:", "opts": ["Are the most abundant body elements", "Have beneficial imaging properties although not widely found in nature", "Are never radioactive", "Cannot be bonded to molecules"], "c": 1, "exp": "للـ Fluorine و Iodine خصائص تصوير مفيدة رغم قلة وجودهما طبيعيًا."},
+{"cat": "mcq", "n": 210, "q": "Glucose is used by cells to produce:", "opts": ["Technetium", "Adenosine triphosphate (ATP)", "Hemoglobin", "Collagen only"], "c": 1, "exp": "الخلايا تستخدم الجلوكوز لإنتاج ATP."},
+{"cat": "mcq", "n": 211, "q": "Each approved radiopharmaceutical is targeted to:", "opts": ["Replace the gamma camera", "Show only anatomy", "Measure all processes at once", "Measure a specific biologic process"], "c": 3, "exp": "كل radiopharmaceutical معتمد يقيس عملية بيولوجية محددة."},
+{"cat": "mcq", "n": 212, "q": "The half-life of 67Ga is about:", "opts": ["1.25 minutes", "60.1 days", "13.2 hours", "3.26 days"], "c": 3, "exp": "عمر النصف لـ 67Ga حوالي 3.26 يوم."},
+{"cat": "mcq", "n": 213, "q": "The principal photon energies of 67Ga are:", "opts": ["41 and 103 keV", "172 and 247 keV", "93, 185 and 300 keV", "68 to 80 keV"], "c": 2, "exp": "طاقات 67Ga الرئيسية 93 و 185 و 300 keV."},
+{"cat": "mcq", "n": 214, "q": "The half-life of 111In is about:", "opts": ["6.02 hours", "2.83 days", "8.04 days", "14.3 days"], "c": 1, "exp": "عمر النصف لـ 111In حوالي 2.83 يوم."},
+{"cat": "mcq", "n": 215, "q": "The principal photon energy of 123I is:", "opts": ["364 keV", "140 keV", "159 keV", "137 keV"], "c": 2, "exp": "طاقة الفوتون الرئيسية لـ 123I هي 159 keV."},
+{"cat": "mcq", "n": 216, "q": "The half-life of 125I is about:", "opts": ["13.2 hours", "60.1 days", "3.04 days", "8.04 days"], "c": 1, "exp": "عمر النصف لـ 125I حوالي 60.1 يوم."},
+{"cat": "mcq", "n": 217, "q": "The emissions of 125I used in the table are:", "opts": ["511 keV photons", "247 keV photons", "27 to 30 keV x rays", "364 keV photons"], "c": 2, "exp": "الـ 125I يستخدم x rays بطاقة 27 إلى 30 keV."},
+{"cat": "mcq", "n": 218, "q": "The half-life of 201Tl is about:", "opts": ["110 minutes", "3.04 days", "6.02 hours", "50.5 days"], "c": 1, "exp": "عمر النصف لـ 201Tl حوالي 3.04 يوم."},
+{"cat": "mcq", "n": 219, "q": "201Tl is imaged using:", "opts": ["364 keV photons", "68 to 80 keV x rays", "511 keV photons", "159 keV photons"], "c": 1, "exp": "الـ 201Tl يُصور باستخدام x rays بطاقة 68 إلى 80 keV."},
+{"cat": "mcq", "n": 220, "q": "The half-life of 89Sr is about:", "opts": ["50.5 days", "1.25 minutes", "14.3 days", "46.7 hours"], "c": 0, "exp": "عمر النصف لـ 89Sr حوالي 50.5 يوم."},
+{"cat": "mcq", "n": 221, "q": "The half-life of 153Sm is about:", "opts": ["3.04 days", "46.7 hours", "6.02 hours", "60.1 days"], "c": 1, "exp": "عمر النصف لـ 153Sm حوالي 46.7 ساعة."},
+{"cat": "mcq", "n": 222, "q": "The principal photon energies of 153Sm are:", "opts": ["93 and 185 keV", "511 keV only", "41 and 103 keV", "172 and 247 keV"], "c": 2, "exp": "طاقات 153Sm الرئيسية 41 و 103 keV."},
+{"cat": "mcq", "n": 223, "q": "186Re is used mainly for therapy and has a half-life of about:", "opts": ["3.8 minutes", "38 days", "3.8 days", "3.8 hours"], "c": 2, "exp": "عمر النصف لـ 186Re حوالي 3.8 يوم."},
+{"cat": "mcq", "n": 224, "q": "The full name of DTPA is:", "opts": ["Diethylenetriaminepentaacetic acid", "Dimercaptosuccinic acid", "Iminodiacetic acid", "Methylene diphosphonate"], "c": 0, "exp": "الـ DTPA هو Diethylenetriaminepentaacetic acid."},
+{"cat": "mcq", "n": 225, "q": "The full name of DMSA is:", "opts": ["Ethyl cysteinate dimer", "Hexamethylpropylene amine oxime", "2,3-Dimercaptosuccinic acid", "Diethylenetriaminepentaacetic acid"], "c": 2, "exp": "الـ DMSA هو 2,3-Dimercaptosuccinic acid."},
+{"cat": "mcq", "n": 226, "q": "HMPAO stands for:", "opts": ["Hexa mercapto propyl acetic oxide", "Hexamethylpropylene amine oxime", "Hepatic methyl pentaacetic oxime", "Hydroxy methyl phosphate amino oxide"], "c": 1, "exp": "الـ HMPAO هو Hexamethylpropylene amine oxime."},
+{"cat": "mcq", "n": 227, "q": "HIDA is a derivative of:", "opts": ["Isonitrile", "Diphosphonate", "Iminodiacetic acid", "Succinic acid"], "c": 2, "exp": "الـ HIDA مشتق من Iminodiacetic acid."},
+{"cat": "mcq", "n": 228, "q": "Sestamibi belongs chemically to the:", "opts": ["Colloids", "Diphosphonates", "Isonitriles", "Iminodiacetic acids"], "c": 2, "exp": "الـ Sestamibi ينتمي كيميائيًا إلى Isonitriles."}
+];
+const CATS={mcq:"MCQ",tf:"True / False",match:"Matching"};
+const KEY="nucmed-quiz-v1", L="ABCDEFGH";
+const $=id=>document.getElementById(id);
+const hasTr=ALL.some(x=>x.tr||x.tro);
+let sel="all",S=null,timer=null,revF="all";
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+const fmt=s=>(s/60|0)+":"+String(s%60).padStart(2,"0");
+const store={get(){try{return JSON.parse(localStorage.getItem(KEY));}catch(e){return null;}},set(v){try{v?localStorage.setItem(KEY,JSON.stringify(v)):localStorage.removeItem(KEY);}catch(e){}}};
+const save=()=>{if(S&&!S.done)store.set(S);};
+const cats=()=>Object.keys(CATS).filter(c=>ALL.some(x=>x.cat===c));
+const usedCats=()=>cats().filter(c=>S.order.some(i=>ALL[i].cat===c));
+const counts=()=>{let c=0,w=0;S.order.forEach(i=>{if(S.ans[i]!=null)S.ans[i]===ALL[i].c?c++:w++;});return{c,w,n:S.order.length};};
+function home(){
+  const list=[["all","الكل",ALL.length],...cats().map(c=>[c,CATS[c],ALL.filter(x=>x.cat===c).length])];
+  $("catGroup").innerHTML=list.map(([k,n,t])=>`<button class="filter-btn${k===sel?" active":""}" onclick="sel='${k}';home()">${n} (${t})</button>`).join("");
+  $("qCount").textContent=list.find(x=>x[0]===sel)[2];
+  if(!hasTr)["trQ","trO"].forEach(id=>{const i=$(id);i.disabled=true;i.closest(".tg").style.opacity=.5;i.closest(".tg").querySelector("small").textContent="الترجمة غير متوفرة لهذه المادة";});
+  const v=store.get();
+  $("resumeBox").innerHTML=v&&v.order?`<div class="resume-box"><span>⏸ عندك اختبار لم يكتمل (${Object.keys(v.ans).length}/${v.order.length})</span><span><button class="go" onclick="resume()">استكمال</button><button class="no" onclick="store.set(null);home()">حذف</button></span></div>`:"";
+}
+function startQuiz(subset){
+  let ids=Array.isArray(subset)?subset.slice():ALL.map((x,i)=>i).filter(i=>sel==="all"||ALL[i].cat===sel);
+  const order=[];
+  cats().forEach(c=>{const g=ids.filter(i=>ALL[i].cat===c);if($("shQ").checked)shuffle(g);order.push(...g);});
+  const opt={};
+  order.forEach(i=>{const a=ALL[i].opts.map((o,k)=>k);opt[i]=$("shO").checked&&ALL[i].cat!=="tf"?shuffle(a):a;});
+  S={order,opt,ans:{},time:0,done:false};
+  document.body.dataset.trq=$("trQ").checked?1:0;
+  document.body.dataset.tro=$("trO").checked?1:0;
+  open();save();
+}
+function resume(){const v=store.get();if(v){S=v;open();}}
+function open(){
+  $("startScreen").style.display="none";$("quizWrapper").style.display="block";$("stickyBar").style.display="block";
+  $("resultsBox").style.display="none";$("submitBtn").style.display="";$("subHint").style.display="";$("unPanel").style.display="none";
+  $("trBtn").style.display=hasTr?"":"none";
+  let h="",last="",pos=0;
+  S.order.forEach(i=>{
+    const x=ALL[i];
+    if(x.cat!==last){last=x.cat;h+=`<div class="sec-hdr" id="sec-${last}"><div class="line r"></div><div class="lbl">${CATS[last]}</div><div class="line"></div></div>`;}
+    h+=`<div class="q-card" id="q${i}" style="animation-delay:${Math.min(pos++,8)*.04}s"><div class="q-header"><div class="q-num">${x.n}</div><span class="cat-tag">${CATS[x.cat]}</span></div>${x.fig?`<div class="q-fig">${esc(x.fig)}</div>`:""}${x.img?`<img class="q-img" src="${x.img}" alt="">`:""}<div class="q-text" dir="auto">${esc(x.q)}</div>${x.tr?`<div class="tr-q">${esc(x.tr)}</div>`:""}<div class="opts">${S.opt[i].map((k,p)=>`<button class="opt" data-letter="${L[p]}" data-k="${k}" onclick="pick(${i},${k})"><span class="otxt">${esc(x.opts[k])}${x.tro?`<span class="tr-o">${esc(x.tro[k])}</span>`:""}</span></button>`).join("")}</div><div class="q-feedback" dir="rtl"></div></div>`;
+  });
+  $("cardsContainer").innerHTML=h;
+  Object.keys(S.ans).forEach(i=>paint(+i));
+  $("tabsRow").innerHTML=usedCats().map(c=>`<button class="stab" data-c="${c}" onclick="$('sec-${c}').scrollIntoView({behavior:'smooth'})">${CATS[c]}</button>`).join("");
+  update();measure();window.scrollTo(0,0);
+  clearInterval(timer);timer=setInterval(()=>{S.time++;$("sT").textContent="⏱ "+fmt(S.time);if(S.time%5===0)save();},1000);
+}
+function measure(){const h=$("stickyBar").offsetHeight;document.documentElement.style.setProperty("--sh",h+"px");$("quizWrapper").style.paddingTop=h+"px";}
+function paint(i){
+  const x=ALL[i],card=$("q"+i),a=S.ans[i],ok=a===x.c;
+  card.classList.add(ok?"answered-correct":"answered-wrong");
+  card.querySelectorAll(".opt").forEach(b=>{const k=+b.dataset.k;b.disabled=true;if(k===x.c)b.classList.add("correct");else if(k===a)b.classList.add("wrong");});
+  const f=card.querySelector(".q-feedback");
+  f.className="q-feedback "+(ok?"correct":"wrong");f.style.display="block";
+  f.innerHTML=`<b>${ok?"✅ إجابة صحيحة":"❌ إجابة خاطئة"}</b><br>${esc(x.exp)}`;
+}
+function pick(i,k){if(S.done||S.ans[i]!=null)return;S.ans[i]=k;paint(i);update();save();}
+function update(){
+  const{c,w,n}=counts(),d=c+w;
+  $("sNum").textContent=d+"/"+n;$("sC").textContent="✅ "+c;$("sW").textContent="❌ "+w;
+  $("sP").textContent="📊 "+(d?Math.round(c/d*100):0)+"%";$("sT").textContent="⏱ "+fmt(S.time);
+  $("sFill").style.width=d/n*100+"%";
+  $("submitBtn").classList.toggle("locked",d<n);
+  $("subHint").textContent=d<n?`باقي ${n-d} سؤال`:"أجبت على كل الأسئلة 🎉";
+  document.querySelectorAll(".stab").forEach(t=>t.classList.toggle("warn",S.order.some(i=>ALL[i].cat===t.dataset.c&&S.ans[i]==null)));
+  if(d===n)$("unPanel").style.display="none";else if($("unPanel").style.display!=="none")unanswered();
+}
+function unanswered(){
+  $("unPanel").innerHTML=`<div class="un-title">⚠️ لازم تجاوب على كل الأسئلة قبل عرض النتيجة</div>`+usedCats().map(c=>{const m=S.order.filter(i=>ALL[i].cat===c&&S.ans[i]==null);return m.length?`<div class="un-grp">${CATS[c]} (${m.length})</div><div class="un-chips">${m.map(i=>`<button class="un-chip" onclick="jump(${i})">${ALL[i].n}</button>`).join("")}</div>`:"";}).join("");
+}
+function jump(i){closeMap();$("q"+i).scrollIntoView({behavior:"smooth"});}
+function showResults(){
+  const{c,w,n}=counts();
+  if(c+w<n){const p=$("unPanel");p.style.display="block";unanswered();p.classList.remove("flash");void p.offsetWidth;p.classList.add("flash");p.scrollIntoView({behavior:"smooth",block:"center"});return;}
+  S.done=true;clearInterval(timer);store.set(null);
+  const pct=Math.round(c/n*100),len=2*Math.PI*68;
+  const msg=pct>=90?"ممتاز جدًا! 🏆":pct>=75?"أداء رائع 👏":pct>=60?"جيد، راجع أخطاءك 👍":"محتاج مراجعة، وهتتحسن 💪";
+  const box=$("resultsBox");
+  box.innerHTML=`<h2>النتيجة</h2><div class="score-ring"><svg width="160" height="160"><defs><linearGradient id="rg"><stop offset="0" stop-color="#0e7490"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><circle class="ring-bg" cx="80" cy="80" r="68"/><circle class="ring-fg" id="ring" cx="80" cy="80" r="68" stroke-dasharray="${len}" stroke-dashoffset="${len}"/></svg><div class="score-center"><span class="big">${pct}%</span><span class="small">${c} / ${n}</span></div></div><p class="result-msg">${msg}</p><div class="stats-grid">${[["c",c,"صحيحة"],["w",w,"خاطئة"],["p",pct+"%","النسبة"],["t",fmt(S.time),"الوقت"]].map(s=>`<div class="stat-card ${s[0]}"><div class="num">${s[1]}</div><div class="lbl">${s[2]}</div></div>`).join("")}</div>${w?'<button class="btn-wrong" onclick="retryWrong()">🎯 إعادة الأسئلة الخاطئة</button>':""}<button class="btn-re" onclick="startQuiz(S.order)">🔄 إعادة الاختبار</button><button class="btn-home" onclick="goHome()">🏠 الرئيسية</button><div class="review-section"><h3>مراجعة الإجابات</h3><div class="rev-filters" id="revF"></div><div id="revList"></div></div>`;
+  box.style.display="block";$("submitBtn").style.display="none";$("subHint").style.display="none";$("unPanel").style.display="none";
+  revF=w?"wrong":"all";review();
+  box.scrollIntoView({behavior:"smooth"});setTimeout(()=>$("ring").style.strokeDashoffset=len*(1-c/n),100);
+}
+function review(){
+  $("revF").innerHTML=[["all","الكل"],["wrong","الخاطئة"],["right","الصحيحة"]].map(f=>`<button class="rf${f[0]===revF?" active":""}" onclick="revF='${f[0]}';review()">${f[1]}</button>`).join("");
+  const h=S.order.map(i=>{const x=ALL[i],ok=S.ans[i]===x.c;if(revF!=="all"&&(revF==="right")!==ok)return"";return`<div class="rev-item ${ok?"right":"wrong"}"><div class="rt">${x.n}. ${esc(x.q)}</div>${ok?"":`<div class="yours">✗ ${esc(x.opts[S.ans[i]])}</div>`}<div class="right-ans">✓ ${esc(x.opts[x.c])}</div><div class="exp" dir="rtl">${esc(x.exp)}</div></div>`;}).join("");
+  $("revList").innerHTML=h||'<div class="rev-empty">لا توجد أسئلة هنا</div>';
+}
+function retryWrong(){startQuiz(S.order.filter(i=>S.ans[i]!==ALL[i].c));}
+function goHome(ask){if(ask&&S&&!S.done&&!confirm("ترجع للرئيسية؟ تقدمك محفوظ."))return;save();clearInterval(timer);closeMap();$("quizWrapper").style.display="none";$("stickyBar").style.display="none";$("startScreen").style.display="";home();window.scrollTo(0,0);}
+function cycleTr(){const b=document.body.dataset,s=(+b.trq+2*+b.tro+1)%4;b.trq=s&1;b.tro=s>>1;}
+function openMap(){
+  $("mapSheet").innerHTML=`<div class="mhead"><strong>🗺 خريطة الأسئلة</strong><button class="hbtn" onclick="closeMap()">✕</button></div><div class="mleg"><span>🟩 صحيح</span><span>🟥 خطأ</span><span>⬜ لم يُجب</span></div>`+usedCats().map(c=>`<div class="mgrp">${CATS[c]}</div><div class="mgrid">${S.order.filter(i=>ALL[i].cat===c).map(i=>`<button class="mcell${S.ans[i]==null?"":S.ans[i]===ALL[i].c?" ok":" no"}" onclick="jump(${i})">${ALL[i].n}</button>`).join("")}</div>`).join("");
+  $("mapOv").style.display="flex";
+}
+function closeMap(){$("mapOv").style.display="none";}
+$("mapOv").addEventListener("click",e=>{if(e.target===$("mapOv"))closeMap();});
+window.addEventListener("resize",()=>{if($("stickyBar").style.display!=="none")measure();});
+window.addEventListener("pagehide",save);
+home();
+</script>
+</body>
+</html>
